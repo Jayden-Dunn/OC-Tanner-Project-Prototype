@@ -2091,7 +2091,170 @@ $("#v-game").addEventListener("touchend",e=>{
   if (Math.max(Math.abs(dx),Math.abs(dy))<24) return; mvMove(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));
 },{passive:true});
 
+<!-- ===== LEADERSHIP BOARD (inside Gaming tab) ===== -->
+<style>
+.ldb{margin-top:16px}
+.ldb-hero{background:linear-gradient(100deg,#1f2a44,#3f5fc4 55%,#2e7d4f);color:#fff;border-radius:6px;padding:16px 20px;margin-bottom:14px}
+.ldb-hero h2{font-size:18px;margin:0}
+.ldb-hero p{margin:4px 0 0;opacity:.9;font-size:12.5px}
+.ldb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ldb-tabs .chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.ldb-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.ldb-stat{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ldb-stat .n{font-size:26px;font-weight:800;color:var(--plum);line-height:1.1;font-variant-numeric:tabular-nums}
+.ldb-stat .l{font-size:12px;color:var(--muted);margin-top:2px}
+.ldb-stat .d{font-size:11px;color:var(--muted);margin-top:6px;font-style:italic}
+.ldb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ldb-row{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px 14px;background:#fff;transition:box-shadow .15s}
+.ldb-row:hover{box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.ldb-row.p1{border-left-color:#d4a72c;background:linear-gradient(90deg,#fffdf5,#fff)}
+.ldb-row.p2{border-left-color:#a7adb5;background:linear-gradient(90deg,#fbfbfc,#fff)}
+.ldb-row.p3{border-left-color:#b9733d;background:linear-gradient(90deg,#fffaf5,#fff)}
+.ldb-row.me{outline:2px solid var(--plum-soft);outline-offset:1px}
+.ldb-rank{font-weight:800;font-size:18px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.ldb-row.p1 .ldb-rank{color:#d4a72c}.ldb-row.p2 .ldb-rank{color:#7a7f86}.ldb-row.p3 .ldb-rank{color:#b9733d}
+.ldb-main{min-width:0}
+.ldb-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ldb-title b{font-size:14.5px}
+.ldb-swatch{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.ldb-depts{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
+.ldb-members{display:flex;gap:4px;flex-wrap:wrap}
+.ldb-members .av{width:22px;height:22px;font-size:9px}
+.ldb-bar{height:6px;background:#ececf0;border-radius:99px;overflow:hidden;margin-top:7px}
+.ldb-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+.ldb-pts{text-align:right;line-height:1.15}
+.ldb-pts b{font-size:19px;font-variant-numeric:tabular-nums}
+.ldb-pts small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.ldb-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 6px;background:var(--plum-soft);color:var(--plum);text-transform:uppercase}
+.ldb-badge.live{background:var(--good-soft);color:#24603d}
+.ldb-note{background:#fff8e6;border:1px solid #ecd9a6;border-left:4px solid var(--gold);border-radius:4px;padding:10px 12px;font-size:12.5px;color:#4d3d12;margin-top:14px}
+@media(max-width:640px){.ldb-summary{grid-template-columns:1fr}.ldb-row{grid-template-columns:34px 1fr 64px}}
+</style>
 
+<div class="ldb" id="ldb">
+  <div class="ldb-hero">
+    <h2>Leadership Board · cross-department teams</h2>
+    <p>Mixed teams of 3, each drawing from different departments. Additive scoring, no knockouts — so competition builds cohesion instead of silos.</p>
+  </div>
+
+  <div class="ldb-tabs" id="ldbTabs" role="group" aria-label="Leaderboard timeframe"></div>
+
+  <div class="ldb-summary">
+    <div class="ldb-stat"><div class="n" id="ldbTeams">6</div><div class="l">Teams in play</div><div class="d">3 departments each</div></div>
+    <div class="ldb-stat"><div class="n" id="ldbCross">18</div><div class="l">Cross-department pairings</div><div class="d">every team spans ≥3 depts</div></div>
+    <div class="ldb-stat"><div class="n" id="ldbMyRank">#3</div><div class="l">Your team's rank</div><div class="d" id="ldbMyTeam">Team Crimson</div></div>
+  </div>
+
+  <ul class="ldb-list" id="ldbList"></ul>
+
+  <div class="ldb-note">
+    <b>Why a leadership board, not department rankings:</b> Inter-group competition raises cohesion inside a group (Bornstein &amp; Erev, 1994; Chen et al.), and mixed-department teams break silos (OCC softball, club field day). Department-vs-department boards reinforce the silos we're trying to remove.
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+
+  var DEPTS = {
+    ops:{label:"Operations",color:"#3f5fc4"},
+    sales:{label:"Sales",color:"#2e7d4f"},
+    finance:{label:"Finance",color:"#c4952a"},
+    people:{label:"People/HR",color:"#8c2b5b"},
+    tech:{label:"Technology",color:"#9a5bc0"},
+    support:{label:"Support",color:"#3a8f9a"}
+  };
+
+  var TEAMS = [
+    {name:"Crimson",color:"#b23a3a",members:[
+      {n:"Maya Torres",d:"ops",i:"MT"},{n:"Dev Patel",d:"sales",i:"DP"},{n:"Ana Lim",d:"finance",i:"AL"}]},
+    {name:"Evergreen",color:"#2e7d4f",members:[
+      {n:"Jordan Lee",d:"ops",i:"JL"},{n:"Priya Shah",d:"people",i:"PS"},{n:"Marco Ruiz",d:"tech",i:"MR"}]},
+    {name:"Cobalt",color:"#3f5fc4",members:[
+      {n:"Sam Okafor",d:"support",i:"SO"},{n:"Lena Brooks",d:"sales",i:"LB"},{n:"Alex Kim",d:"people",i:"AK"}]},
+    {name:"Amber",color:"#c4952a",members:[
+      {n:"Rosa Diaz",d:"finance",i:"RD"},{n:"Tom Becker",d:"tech",i:"TB"},{n:"Nina Cole",d:"ops",i:"NC"}]},
+    {name:"Violet",color:"#9a5bc0",members:[
+      {n:"Omar Haddad",d:"support",i:"OH"},{n:"Grace Wu",d:"finance",i:"GW"},{n:"Leo Marsh",d:"sales",i:"LM"}]},
+    {name:"Teal",color:"#3a8f9a",members:[
+      {n:"Zoe Park",d:"people",i:"ZP"},{n:"Ben Ortiz",d:"ops",i:"BO"},{n:"Ivy Chen",d:"tech",i:"IC"}]}
+  ];
+
+  // Additive scores per timeframe (illustrative)
+  var SCORES = {
+    week:  {Crimson:71, Evergreen:84, Cobalt:77, Amber:66, Violet:58, Teal:52},
+    month: {Crimson:268, Evergreen:301, Cobalt:289, Amber:244, Violet:221, Teal:198},
+    season:{Crimson:812, Evergreen:905, Cobalt:877, Amber:741, Violet:662, Teal:604}
+  };
+
+  var state = { period:"week", myTeam:"Crimson" };
+
+  var PERIODS = [
+    {id:"week",label:"This week"},
+    {id:"month",label:"This month"},
+    {id:"season",label:"Season to date"}
+  ];
+
+  function renderTabs(){
+    $("#ldbTabs").innerHTML = PERIODS.map(function(p){
+      return '<button type="button" class="chip" data-period="'+p.id+'" aria-pressed="'+(state.period===p.id)+'">'+p.label+'</button>';
+    }).join("");
+    $("#ldbTabs").querySelectorAll("[data-period]").forEach(function(b){
+      b.addEventListener("click", function(){ state.period = b.dataset.period; renderAll(); });
+    });
+  }
+
+  function sortedTeams(){
+    var s = SCORES[state.period];
+    return TEAMS.map(function(t){ return {t:t, pts:s[t.name]||0}; })
+                .sort(function(a,b){ return b.pts-a.pts; });
+  }
+
+  function renderList(){
+    var rows = sortedTeams();
+    var max = Math.max(1, rows[0].pts);
+    $("#ldbList").innerHTML = rows.map(function(r, idx){
+      var t = r.t, rank = idx+1;
+      var isMe = t.name === state.myTeam;
+      var depts = t.members.map(function(m){ return DEPTS[m.d].label; }).join(" · ");
+      var avs = t.members.map(function(m){
+        return '<span class="av" style="background:'+DEPTS[m.d].color+'" title="'+m.n+' ('+DEPTS[m.d].label+')">'+m.i+'</span>';
+      }).join("");
+      var pctW = Math.round(r.pts / max * 100);
+      var rankLabel = rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank;
+      var rankCls = rank<=3?(" p"+rank):"";
+      var meCls = isMe?" me":"";
+      return '<li class="ldb-row'+rankCls+meCls+'">'+
+        '<div class="ldb-rank">'+rankLabel+'</div>'+
+        '<div class="ldb-main">'+
+          '<div class="ldb-title"><span class="ldb-swatch" style="background:'+t.color+'"></span><b>Team '+t.name+'</b>'+
+            (isMe?' <span class="ldb-badge live">Your team</span>':'')+
+          '</div>'+
+          '<div class="ldb-depts">'+depts+'</div>'+
+          '<div class="ldb-members">'+avs+'</div>'+
+          '<div class="ldb-bar"><i style="width:'+pctW+'%;background:'+t.color+'"></i></div>'+
+        '</div>'+
+        '<div class="ldb-pts"><b>'+r.pts+'</b><small>pts</small></div>'+
+      '</li>';
+    }).join("");
+  }
+
+  function renderSummary(){
+    var rows = sortedTeams();
+    var rank = rows.findIndex(function(r){ return r.t.name === state.myTeam; }) + 1;
+    var pairs = TEAMS.reduce(function(acc,t){ return acc + (t.members.length*(t.members.length-1))/2; }, 0);
+    $("#ldbTeams").textContent = TEAMS.length;
+    $("#ldbCross").textContent = pairs;
+    $("#ldbMyRank").textContent = "#"+rank;
+    $("#ldbMyTeam").textContent = "Team "+state.myTeam;
+  }
+
+  function renderAll(){ renderTabs(); renderList(); renderSummary(); }
+
+  renderAll();
+})();
+</script>
+<!-- ===== END LEADERSHIP BOARD ===== -->
 
 /* ---------- Anniversaries ---------- */
 const ANNIV=[

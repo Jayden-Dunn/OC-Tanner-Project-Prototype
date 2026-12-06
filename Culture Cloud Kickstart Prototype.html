@@ -245,10 +245,94 @@ td.num{font-variant-numeric:tabular-nums}
 .phase div{border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:12.5px}
 .phase div b{display:block;font-size:13px}
 .phase div.now{border-color:var(--plum);background:var(--plum-soft)}
+/* Shared form bits */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cbx{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:12px}
+.cbx input{accent-color:var(--plum);width:15px;height:15px;margin:0}
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Reward polls */
+.modetabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.modetabs a{padding:8px 2px;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.modetabs a small{font-weight:400;color:var(--muted);font-size:11.5px;margin-left:4px}
+.modetabs a[aria-current="page"]{border-bottom-color:var(--plum);color:var(--plum)}
+.poll-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+.poll-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.poll-head h3{font-size:15.5px}
+.pfs{border:0;margin:4px 0 0;padding:0;min-width:0}
+.popt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin-top:8px;cursor:pointer;font-size:13.5px}
+.popt:hover{border-color:#c9a3b7}
+.popt input{accent-color:var(--plum);width:16px;height:16px;margin:0;flex:none}
+.popt:has(input:checked){border-color:var(--plum);background:var(--plum-soft)}
+.popt .cost{margin-left:auto;text-align:right;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.popt .cost small{display:block;color:var(--good);font-weight:600;font-size:11px}
+.res-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:13px;margin-top:10px}
+.res-row .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res-row .track{grid-column:1/-1;height:9px;background:#ececf0;border-radius:99px;overflow:hidden}
+.res-row .track i{display:block;height:100%;background:#d6b4c5;border-radius:99px}
+.res-row.lead .track i{background:var(--plum)}
+.poll-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.writein{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.writein .row{gap:8px;align-items:center}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:5px;vertical-align:1px;animation:blink 1.4s infinite}
+.fl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 5px}
+.fl-row .fl{margin:0}
+.optrow{display:grid;grid-template-columns:1fr 110px 34px;gap:6px;margin-top:6px;align-items:center}
+.optrow .inp{padding:7px 10px;font-size:13px}
+.xbtn{background:#fff;border:1px solid var(--line);border-radius:4px;height:34px;font-size:16px;color:var(--muted)}
+.xbtn:disabled{opacity:.4;cursor:default}
+.sech{font-size:15px;margin-top:6px}
+.sugg{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.sugg:first-child{border-top:0}
+.sugg .grow{flex:1;min-width:0}
+.sugg small{display:block;color:var(--muted);font-size:11.5px}
+
+/* Trophy Studio */
+.tro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}
+.step-h{display:flex;align-items:center;gap:8px;font-size:15px}
+.step-h .num{width:22px;height:22px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.mates{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mate{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:12.5px;cursor:pointer;min-width:0}
+.mate:has(input:checked){border-color:var(--plum);background:var(--plum-soft)}
+.mate input{accent-color:var(--plum);margin:0;flex:none}
+.ph-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.ph-row:first-child{border-top:0}
+.ph-row .grow{flex:1;min-width:0}
+.ph-row small{display:block;color:var(--muted);font-size:11.5px}
+.ph-img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none}
+.ph-btn{position:relative;display:inline-block;cursor:pointer}
+.ph-btn:focus-within{outline:2px solid var(--plum);outline-offset:2px}
+.logo-row{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;background:var(--page);border:1px solid var(--line);border-radius:4px;font-size:12.5px}
+.logo-row small{display:block;color:var(--muted);font-size:11.5px}
+.tro-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}
+.stage{max-width:440px;margin:0 auto;border-radius:6px;overflow:hidden;background:#140810;line-height:0}
+.stage svg,.concepts svg,.req-thumb svg{display:block;width:100%;height:auto}
+.concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:440px;margin:10px auto 0}
+.concepts button{background:#fff;border:2px solid var(--line);border-radius:5px;padding:0;overflow:hidden;text-align:left;color:var(--ink)}
+.concepts button:hover{border-color:#c9a3b7}
+.concepts button[aria-pressed="true"]{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum-soft)}
+.concepts span{display:block;font-size:11.5px;font-weight:700;padding:5px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tro-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;max-width:440px;margin:14px auto 0}
+.tro-actions .sub{flex:1;min-width:180px;margin:0}
+.req{border:1px solid var(--line);border-radius:4px;padding:12px;margin-top:10px}
+.req-top{display:flex;gap:12px;align-items:flex-start}
+.req-thumb{width:64px;flex:none;border-radius:4px;overflow:hidden}
+.req-top .grow{flex:1;min-width:0;font-size:13px}
+.rsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.rsteps li{font-size:11.5px;color:var(--muted);border-top:4px solid #e3e3e8;padding-top:5px}
+.rsteps li.done{border-top-color:var(--good);color:var(--ink)}
+.rsteps li.cur{border-top-color:var(--plum);color:var(--ink);font-weight:700}
+.reply{background:#f4f4f6;border:1px solid #e8e8ec;border-radius:8px;padding:11px 13px;margin-top:12px;font-size:13px}
+.reply p{margin:6px 0 0}
+.reply-h{display:flex;gap:8px;align-items:center}
+.reply-h .pill{margin-left:auto}
+.req-sum{display:flex;gap:12px;align-items:center;background:var(--page);border:1px solid var(--line);border-radius:4px;padding:10px;font-size:13px}
+.req-sum .req-thumb{width:72px}
+
 .stub{text-align:center;padding:60px 20px;color:var(--muted)}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:11.5px}
 @media (max-width:960px){
-  .home-grid,.ask-grid,.imp-grid{grid-template-columns:1fr}
+  .home-grid,.ask-grid,.imp-grid,.poll-grid,.tro-grid{grid-template-columns:1fr}
   .tiles{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr;gap:6px}
   .steps li{flex-direction:row;align-items:center}
@@ -257,6 +341,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
   .facts{grid-template-columns:1fr}
   .icard .bodyr{grid-template-columns:1fr}
   .chat{height:600px}
+  .optrow{grid-template-columns:1fr 84px 34px}
 }
 .rm{display:flex;align-items:flex-start;min-width:620px}
 .rn{width:58px;flex:none;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
@@ -461,6 +546,8 @@ details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:poin
     <a href="#ask" data-v="ask">Ask <span class="newtag">NEW</span></a>
     <a href="#team" data-v="team" class="mgr-only" title="Only managers see this tab">My Team<span class="roletag">Managers only</span></a>
     <a href="#initiatives" data-v="initiatives">Initiatives</a>
+    <a href="#polls" data-v="polls">Polls <span class="newtag">NEW</span></a>
+    <a href="#trophy" data-v="trophy">Trophy Studio <span class="newtag">NEW</span></a>
     <a href="#anniversaries" data-v="anniversaries">Anniversaries</a>
     <a href="#wellbeing" data-v="wellbeing">Wellbeing</a>
     <a href="#game" data-v="game">Gaming <span class="newtag">NEW</span></a>
@@ -535,6 +622,13 @@ details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:poin
         <div style="margin-top:10px"><a href="#ask" style="font-weight:700;font-size:13px">Ask how points work →</a></div>
       </div>
 
+      <div class="card" id="pollCard">
+        <span class="pill ai">REWARD POLL</span>
+        <h3 style="font-size:14px;margin-top:6px">Help pick the next reward</h3>
+        <p class="sub" id="pollCardSub"></p>
+        <a class="btn sm" href="#polls" id="pollCardBtn" style="display:inline-block;margin-top:10px;text-decoration:none">Vote now</a>
+      </div>
+
       <div class="askmini">
         <h3>✦ Ask Culture Cloud</h3>
         <p>Get answers about points, rewards and who to recognize, based on your own program.</p>
@@ -603,7 +697,7 @@ details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:poin
 
 <!-- ================= MY TEAM (Jordan) — leader dashboard ================= -->
 <section class="view" id="v-team">
-  <div class="ptitle"><div><h1>My Team</h1><p>Store #14 · 7 team members · Week of Nov 30. Recognitions Maya sends on the Home tab show up here.</p></div></div>
+  <div class="ptitle"><div><h1>My Team</h1><p>Store #14 · 7 team members · Week of Nov 30. Recognitions Maya sends on the Home tab show up here.</p></div><div class="act"><a class="btn ghost" href="#trophy" style="display:inline-block;text-decoration:none">Design a team trophy</a></div></div>
   <div class="tiles">
     <div class="tile"><div class="n" id="tGivers">3 / 7</div><div class="l">Gave recognition in the last 30 days</div></div>
     <div class="tile"><div class="n" id="tOver" style="color:var(--bad)">3</div><div class="l">Not recognized in 30+ days</div></div>
@@ -779,7 +873,118 @@ details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:poin
   <div class="note" style="margin-top:14px"><b>Talking point:</b> The Wellbeing tab is a curated reading list so people have a reason to come back to Culture Cloud even when they have nothing to send. Links open the publisher's own site in a new tab. In a real version, HR admins would pick the sources and topics, the same way they configure an Initiative.</div>
 </section>
 
-<section class="view" id="v-stub"><div class="stub"><h2 style="color:var(--ink);font-size:18px">Existing Culture Cloud page</h2><p>This page isn't part of the concept. Try <a href="#home">Home</a>, <a href="#ask">Ask</a>, <a href="#team">My Team</a> or <a href="#initiatives">Initiatives</a>.</p></div></section>
+<!-- ================= POLLS (Maya votes, Alex manages) ================= -->
+<section class="view" id="v-polls">
+  <div class="ptitle"><div><h1>Reward polls</h1><p id="pollsIntro">Vote on the rewards you'd like to see in the Ridgeline Store, or suggest your own.</p></div></div>
+  <nav class="modetabs" aria-label="Poll views">
+    <a href="#polls" data-pm="vote">Vote <small>as Maya, employee</small></a>
+    <a href="#polls-manage" data-pm="manage">Manage polls <small>as Alex, HR admin</small></a>
+  </nav>
+
+  <div id="pmVote" class="poll-grid">
+    <div class="stack" id="voteList"></div>
+    <aside class="stack">
+      <div class="card">
+        <h3 style="font-size:14px">Recently decided</h3>
+        <div id="decidedList" style="margin-top:6px"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px">How reward polls work</h3>
+        <ul style="margin:8px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted)">
+          <li>Votes are anonymous. HR sees totals, not who picked what.</li>
+          <li>Voting is free and never costs points.</li>
+          <li>Winning rewards are added to the Ridgeline Store.</li>
+          <li>Write-in ideas go to HR for future polls.</li>
+        </ul>
+      </div>
+      <div class="note"><b>Talking point:</b> Points only motivate people if the Store has rewards they want. Polls let employees tell HR what they'd actually redeem, and write-ins turn up rewards nobody thought to offer. Showing "You could redeem this now" next to each option links the vote back to Maya's own points.</div>
+    </aside>
+  </div>
+
+  <div id="pmManage" class="poll-grid hidden">
+    <div class="stack">
+      <div class="card">
+        <h3>Create a reward poll</h3>
+        <p class="sub">Ask employees which rewards they'd redeem. You can add the winner straight to the Store.</p>
+        <form id="pcForm" novalidate>
+          <label class="fl" for="pcQ" style="margin-top:12px">Question</label>
+          <input class="inp" id="pcQ" maxlength="120" autocomplete="off">
+          <div class="fl-row"><span class="fl">Reward options <span style="font-weight:400;color:var(--muted)">(2 to 6)</span></span><button type="button" class="linkbtn" id="pcAI">✦ Suggest options with AI</button></div>
+          <div class="optrow" aria-hidden="true" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em"><span>Reward</span><span>Points cost</span><span></span></div>
+          <div id="pcOpts"></div>
+          <button type="button" class="linkbtn" id="pcAdd" style="margin-top:8px">+ Add option</button>
+          <div class="thinking" id="pcThinking" aria-live="polite"></div>
+          <div class="two">
+            <div><label class="fl" for="pcAud">Who can vote</label><select class="sel" id="pcAud"><option>All Ridgeline employees</option><option>Store #14</option><option>New hires</option></select></div>
+            <div><label class="fl" for="pcClose">Closes on</label><input class="inp" type="date" id="pcClose" value="2026-12-07" min="2026-11-24"></div>
+          </div>
+          <label class="cbx"><input type="checkbox" id="pcWI" checked> Let employees suggest their own rewards</label>
+          <div class="poll-actions"><button class="btn" type="submit">Publish poll</button><span class="thinking" id="pcMsg" style="margin:0" aria-live="polite"></span></div>
+        </form>
+      </div>
+      <h2 class="sech">Your polls</h2>
+      <div class="stack" id="manageList"></div>
+    </div>
+    <aside class="stack">
+      <div class="card">
+        <h3 style="font-size:14px">Employee suggestions</h3>
+        <p class="sub">Write-ins from open polls, most requested first.</p>
+        <div id="suggList" style="margin-top:6px"></div>
+      </div>
+      <div class="note"><b>Talking point:</b> HR can build a poll in about a minute. The AI suggests options from employee write-ins and from rewards that hourly teams tend to redeem. The winner goes straight into the Store, so employees see their vote become a real reward. In this concept, responses after publishing are simulated so the results fill in live.</div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= TROPHY STUDIO (Jordan) ================= -->
+<section class="view" id="v-trophy">
+  <div class="ptitle"><div><h1>Trophy Studio</h1><p>Describe a custom trophy for your team. AI turns your idea into design concepts with your team and the Ridgeline logo. Then send it to O.C. Tanner, and their award designers will get back to you about making it.</p></div></div>
+  <div class="tro-grid">
+    <div class="stack">
+      <div class="card">
+        <h3 class="step-h"><span class="num">1</span>Describe your trophy</h3>
+        <label class="fl" for="tPrompt" style="margin-top:12px">Your idea</label>
+        <textarea class="area" id="tPrompt" maxlength="400" placeholder="e.g. A gold mountain peak with an espresso cup on top, on a walnut base"></textarea>
+        <div class="chips" id="tIdeas" style="margin-top:8px"><span class="src">Try:</span></div>
+        <div style="margin-top:14px"><button class="btn" id="tGen" type="button">✦ Generate designs</button></div>
+        <div class="thinking" id="tThinking" aria-live="polite"></div>
+      </div>
+      <div class="card">
+        <h3 class="step-h"><span class="num">2</span>Engraving</h3>
+        <label class="fl" for="tTitleIn" style="margin-top:12px">Award title</label>
+        <input class="inp" id="tTitleIn" value="Holiday Rush Heroes" maxlength="40" autocomplete="off">
+        <div class="two">
+          <div><label class="fl" for="tTeamIn">Team</label><input class="inp" id="tTeamIn" value="Store #14" maxlength="30" autocomplete="off"></div>
+          <div><label class="fl" for="tYearIn">Year</label><input class="inp" id="tYearIn" value="2026" maxlength="9" autocomplete="off"></div>
+        </div>
+        <span class="fl">Engrave these teammates' names</span>
+        <div class="mates" id="tMates"></div>
+      </div>
+      <div class="card">
+        <h3 class="step-h"><span class="num">3</span>Team photos <span style="font-weight:400;color:var(--muted);font-size:12px">(optional)</span></h3>
+        <p class="sub" style="margin-top:4px">Add photos to see your team with the trophy and the Ridgeline logo. Photos stay in your browser and are never sent to the AI.</p>
+        <div id="tPhotos" style="margin-top:8px"></div>
+        <div class="thinking" id="tPhotoMsg" aria-live="polite"></div>
+        <div class="logo-row"><span id="tLogoMini"></span><span><b>Ridgeline Coffee logo</b><small>From your Culture Cloud brand settings. Added to every design.</small></span></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="card">
+        <div class="tro-head"><div><h3 id="tName">Your design</h3><p class="sub" id="tBlurb"></p></div><span class="pill ai hidden" id="tSrc">AI CONCEPT</span></div>
+        <div class="stage" id="tStage"></div>
+        <div class="concepts" id="tConcepts"></div>
+        <div class="tro-actions"><button class="btn" id="tReq" type="button" disabled>Send request to O.C. Tanner</button><span class="sub">An O.C. Tanner awards designer reviews every request and replies with a proposal and price.</span></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:14px">My requests</h3>
+        <div id="tReqs"></div>
+      </div>
+      <div class="note"><b>Talking point:</b> Custom awards are what O.C. Tanner is known for. Trophy Studio lets a manager describe an idea in plain words and see it with their own team and logo. The request reaches O.C. Tanner's designers as a ready-to-quote lead. In this concept the AI picks from preset trophy parts. A real version could use an image model, and O.C. Tanner's designers would still make the final piece.</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-stub"><div class="stub"><h2 style="color:var(--ink);font-size:18px">Existing Culture Cloud page</h2><p>This page isn't part of the concept. Try <a href="#home">Home</a>, <a href="#ask">Ask</a>, <a href="#team">My Team</a>, <a href="#initiatives">Initiatives</a>, <a href="#polls">Polls</a> or <a href="#trophy">Trophy Studio</a>.</p></div></section>
 
 </main>
 <footer>Student concept prototype for the O.C. Tanner IS 4496 brief. Culture Cloud is O.C. Tanner's platform. This mockup shows proposed features only. Figures marked "From the O.C. Tanner product brief" come from the brief. Everything else is sample data.</footer>
@@ -955,6 +1160,45 @@ showWellbeing();
   </div>
 </div>
 <div class="ld-toast" id="ldToast" role="status" aria-live="polite"></div>
+<!-- Trophy request modal -->
+<div class="modal-bg" id="tBg" role="dialog" aria-modal="true" aria-labelledby="tTitle">
+  <div class="modal">
+    <div class="mh"><h2 id="tTitle">Request this trophy from O.C. Tanner</h2><button class="x" id="tX" aria-label="Close">×</button></div>
+    <form id="tForm" novalidate>
+      <div class="mb">
+        <div class="req-sum" id="tSum"></div>
+        <div class="two">
+          <div><label class="fl" for="tQty">Quantity</label><input class="inp" type="number" id="tQty" value="1" min="1" max="500"></div>
+          <div><label class="fl" for="tDate">Needed by</label><input class="inp" type="date" id="tDate" value="2026-12-18" min="2026-11-24"></div>
+        </div>
+        <label class="fl" for="tBudget">Budget per trophy</label>
+        <select class="sel" id="tBudget">
+          <option value="u150">Under $150</option>
+          <option value="b300" selected>$150 to $300</option>
+          <option value="b600">$300 to $600</option>
+          <option value="o600">$600 or more</option>
+          <option value="unsure">Not sure yet</option>
+        </select>
+        <label class="fl" for="tShip">Ship to</label>
+        <input class="inp" id="tShip" value="Ridgeline Coffee, Store #14 (address on file)" autocomplete="off">
+        <label class="fl" for="tNotes">Notes for the designer <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+        <textarea class="area" id="tNotes" maxlength="500" style="min-height:80px" placeholder="e.g. We'd love the espresso cup to look hand-poured"></textarea>
+        <label class="cbx hidden" id="tPhRow"><input type="checkbox" id="tIncPhotos" checked> <span id="tPhLbl"></span></label>
+        <div class="thinking" id="tFormMsg" aria-live="polite"></div>
+        <p class="sub">Your design, engraving and notes go to O.C. Tanner's award designers. Jordan Lee is the contact. Concept prototype: nothing is actually sent.</p>
+      </div>
+      <div class="mf"><button type="button" class="btn ghost" id="tCancel">Cancel</button><button class="btn" type="submit">Send request</button></div>
+    </form>
+    <div id="tSent" class="hidden">
+      <div class="mb center">
+        <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2 style="font-size:19px">Request sent to O.C. Tanner</h2>
+        <p class="sub" style="font-size:13px" id="tSentSub"></p>
+      </div>
+      <div class="mf"><button class="btn" id="tDone" type="button">Done</button></div>
+    </div>
+  </div>
+</div>
 <div class="confetti" id="confetti"></div>
 
 <script>
@@ -985,6 +1229,14 @@ const initials = n => n.split(" ").map(w=>w[0]).join("");
 const fmt = n => n.toLocaleString("en-US");
 const pct = () => pinClaimed ? 100 : Math.round(Math.min(mayaSent,GOAL)/GOAL*100);
 const openSpots = () => ["dev","priya","sam","lena"].filter(id=>!sentTo.has(id));
+/* The prototype runs on a fixed demo date so its sample dates stay consistent. */
+const DEMO_TODAY = new Date(2026,10,23), TODAY_ISO = "2026-11-23";
+function parseISO(s){ const [y,m,d] = String(s||"").split("-").map(Number); return y && m && d ? new Date(y,m-1,d) : null; }
+function fmtDate(s){ const d = parseISO(s); return d ? d.toLocaleDateString("en-US",{month:"short",day:"numeric"}) : ""; }
+
+/* Store catalog, shared by Ask and Reward polls. Poll winners are added here. */
+const storeItems = [{name:"Ridgeline beanie",cost:800},{name:"Insulated tumbler",cost:2500},{name:"Wireless earbuds",cost:6000},{name:"Ridgeline hoodie",cost:4000}];
+const inStore = name => storeItems.some(s=>s.name.toLowerCase()===String(name).toLowerCase());
 
 /* ---------- Live AI drafting ---------- */
 let sample = null;
@@ -1089,22 +1341,28 @@ const personaFor = {
   impact:["Alex Kim (They/Them)","AK","#555","Viewing as Alex Kim (HR program admin)","2,750"],
   game:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
   anniversaries:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
-  wellbeing:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)]
+  wellbeing:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
+  polls:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
+  "polls-manage":["Alex Kim (They/Them)","AK","#555","Viewing as Alex Kim (HR program admin)","2,750"],
+  trophy:["Jordan Lee (He/Him)","JL","#3f5fc4","Viewing as Jordan Lee (store manager)","4,200"]
 };
 function showView(v){
-  const known = ["home","ask","team","initiatives","impact","game","anniversaries","wellbeing"];
-  const target = known.includes(v) ? v : "home";
+  const known = ["home","ask","team","initiatives","impact","game","anniversaries","wellbeing","polls","polls-manage","trophy"];
+  const key = known.includes(v) ? v : "home";
+  const target = key==="polls-manage" ? "polls" : key; /* Polls has two modes in one section */
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on", el.id==="v-"+target));
-  document.querySelectorAll(".navbar nav a").forEach(a=>a.setAttribute("aria-current", a.dataset.v===(known.includes(v)?v:(target==="stub"?v:"home")) ? "page" : "false"));
-  const p = personaFor[target] || personaFor.home;
+  document.querySelectorAll(".navbar nav a").forEach(a=>a.setAttribute("aria-current", a.dataset.v===target ? "page" : "false"));
+  const p = personaFor[key] || personaFor.home;
   $("#hdrName").textContent = p[0]; $("#hdrAv").textContent = p[1]; $("#hdrAv").style.background = p[2];
   $("#viewingAs").textContent = p[3]; $("#hdrPts").textContent = p[4];
-  if (["home","ask","game","anniversaries","wellbeing"].includes(target)) $("#hdrPts").textContent = fmt(POINTS+gamePts+annPts);
+  if (["home","ask","game","anniversaries","wellbeing"].includes(key) || key==="polls") $("#hdrPts").textContent = fmt(POINTS+gamePts+annPts);
   if (target!=="game") gStop();
   if (target==="game") renderGame();
   if (target==="anniversaries") renderAnniv();
   if (target==="wellbeing") renderWellbeing();
   if (target==="team") renderTeam();
+  if (target==="polls") renderPolls(key==="polls-manage" ? "manage" : "vote");
+  if (target==="trophy") renderTrophy();
   if (target==="ask") { renderCtx(); if (!$("#thread").children.length) greet(); }
   window.scrollTo(0,0);
 }
@@ -1137,6 +1395,7 @@ function renderHome(){
   feed.forEach(f=>f.fresh=false);
   $("#feed").querySelectorAll("[data-heart]").forEach(b=>b.addEventListener("click",()=>{ const f=feed[+b.dataset.heart]; f.liked=!f.liked; renderHome(); }));
   bindCompose($("#spots"));
+  renderPollCard();
 }
 $("#claimBtn").addEventListener("click", ()=>{
   pinClaimed = true; renderHome(); confetti();
@@ -1204,7 +1463,7 @@ $("#rSend").addEventListener("click", ()=>{
 $("#dAgain").addEventListener("click", ()=>{ const n = mayaPeers.find(k=>!sentTo.has(k)) || "jordan"; openCompose(n); });
 ["#rClose","#rCancel","#dClose","#pClose"].forEach(s=>$(s).addEventListener("click", closeR));
 $("#rBg").addEventListener("click", e=>{ if (e.target.id==="rBg") closeR(); });
-document.addEventListener("keydown", e=>{ if (e.key==="Escape"){ closeR(); $("#mBg").classList.remove("on"); } });
+document.addEventListener("keydown", e=>{ if (e.key==="Escape"){ closeR(); $("#mBg").classList.remove("on"); $("#tBg").classList.remove("on"); } });
 
 function confetti(){
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1221,6 +1480,7 @@ const presets = [
   ["who","Who should I recognize this week?"],
   ["permission","Do I need permission to recognize someone?"],
   ["store","What can I get with my points?"],
+  ["polls","Which reward polls can I vote in?"],
   ["write","Help me write a thank-you for Dev"]
 ];
 function bar(p){ return `<div class="bar"><i style="width:${p}%"></i></div>`; }
@@ -1257,10 +1517,16 @@ const answers = {
       <button class="btn sm" data-compose="">Send an eCard</button>`;
   },
   store(){
-    const items = [["Ridgeline beanie",800],["Insulated tumbler",2500],["Wireless earbuds",6000],["Ridgeline hoodie",4000]];
     return `<p>You have <b>${fmt(POINTS)} points</b>. Here's a sample from the Store:</p><div class="rcard">` +
-      items.map(([n,c])=>`<div class="cat"><span>${n}</span><span class="c">${fmt(c)}</span><small>${c<=POINTS?"✓ You can get this now":`${fmt(c-POINTS)} more points needed`}</small></div>`).join("") +
+      storeItems.map(({name:n,cost:c,isNew})=>`<div class="cat"><span>${esc(n)}${isNew?` <span class="pill new" style="font-size:10.5px;padding:0 6px">NEW · picked in an employee poll</span>`:""}</span><span class="c">${fmt(c)}</span><small>${c<=POINTS?"✓ You can get this now":`${fmt(c-POINTS)} more points needed`}</small></div>`).join("") +
       `</div><p>Points come from being recognized. When you recognize teammates, they often return the favor.</p>`;
+  },
+  polls(){
+    const live = rewardPolls.filter(p=>p.status==="live");
+    if (!live.length) return `<p>There are no open reward polls right now. I'll let you know when HR starts one.</p>`;
+    return `<p>${live.length===1?"There's 1 open reward poll":`There are ${live.length} open reward polls`} you can vote in:</p>` +
+      live.map(p=>`<div class="rcard"><div class="top">${esc(p.q)}</div><div class="s">${esc(p.audience)} · closes ${fmtDate(p.closes)} · ${p.myVote===null?"You haven't voted yet":`You voted for ${esc(p.options[p.myVote].name)}`}</div></div>`).join("") +
+      `<p>Voting is anonymous and never costs points. Winning rewards get added to the Store.</p><a class="btn sm" href="#polls" style="text-decoration:none;display:inline-block">Go to Polls</a>`;
   },
   write(){
     setTimeout(()=>openCompose("dev"), 900);
@@ -1269,6 +1535,7 @@ const answers = {
 };
 function route(text){
   const t = text.toLowerCase();
+  if (/poll|vote|survey/.test(t)) return "polls";
   if (/close|reward|pin|progress|how far|next/.test(t)) return "close";
   if (/permission|allowed|approv|can i/.test(t)) return "permission";
   if (/store|buy|get with|catalog|redeem|spend/.test(t)) return "store";
@@ -1875,6 +2142,545 @@ $("#aAdvance").addEventListener("click", ()=>{
   }
   renderAnniv();
 });
+
+/* ---------- Reward polls (HR creates, employees vote) ---------- */
+const DEFAULT_Q = "Which of these rewards would you redeem points for?";
+let pollSeq = 3, pollMode = "vote";
+const rewardPolls = [
+  {id:1, q:"Which reward should Ridgeline add to the Store next?", audience:"All Ridgeline employees", closes:"2026-12-07", status:"live", writeIns:true, myVote:null, options:[
+    {name:"Free drink card (10 drinks)", cost:1200, votes:148},
+    {name:"Extra paid day off", cost:8000, votes:203},
+    {name:"Ridgeline home espresso kit", cost:3500, votes:96},
+    {name:"Transit or commuter credit", cost:2000, votes:121}]},
+  {id:2, q:"Which experience would you redeem points for?", audience:"Store #14", closes:"2026-11-30", status:"live", writeIns:false, myVote:null, options:[
+    {name:"Coffee farm trip raffle entry", cost:1500, votes:9},
+    {name:"Latte art class for two", cost:2200, votes:14},
+    {name:"Local concert tickets for two", cost:4500, votes:6}]},
+  {id:3, q:"Which winter gear should we add?", audience:"All Ridgeline employees", closes:"2026-10-15", status:"closed", writeIns:false, myVote:null, added:true, options:[
+    {name:"Ridgeline beanie", cost:800, votes:412},
+    {name:"Fleece-lined gloves", cost:900, votes:265},
+    {name:"Ridgeline scarf", cost:1100, votes:138}]}
+];
+const suggestions = [{name:"Pet insurance credit",count:12},{name:"Shift-swap priority pass",count:7},{name:"Non-slip work shoes",count:5}];
+const IDEA_BANK = [["Free drink card (10 drinks)",1200],["Extra paid day off",8000],["Shift-swap priority pass",1500],["Ridgeline home espresso kit",3500],["Transit or commuter credit",2000],["Non-slip work shoes",3000],["Pet insurance credit",4000],["Textbook or tuition credit",5000],["Streaming subscription (3 months)",2500],["Wellness app membership",1800],["Charity donation in your name",1000],["Concert tickets for two",4500]];
+let draftOpts = [{name:"",cost:""},{name:"",cost:""}];
+const pollById = id => rewardPolls.find(p=>p.id===id);
+const pollTotal = p => p.options.reduce((a,o)=>a+o.votes,0);
+const pollLeader = p => p.options.reduce((b,o,i,a)=>o.votes>a[b].votes?i:b,0);
+const costLabel = c => c ? `${fmt(c)} pts` : "Points TBD";
+
+function renderPollCard(){
+  const live = rewardPolls.filter(p=>p.status==="live"), todo = live.filter(p=>p.myVote===null);
+  $("#pollCardSub").textContent = todo.length
+    ? `${todo.length} open poll${todo.length>1?"s":""}. Tell HR which rewards you'd actually use. Voting is anonymous and free.`
+    : live.length ? "You've voted in every open poll. Thanks! See how the results are shaping up." : "No open polls right now.";
+  $("#pollCardBtn").textContent = todo.length ? "Vote now" : "See results";
+}
+function resultsInner(p, showMine){
+  const total = pollTotal(p), lead = pollLeader(p);
+  return p.options.map((o,i)=>{
+    const pc = total ? Math.round(o.votes/total*100) : 0, isLead = total>0 && i===lead;
+    return `<div class="res-row ${isLead?"lead":""}"><span>${esc(o.name)} <span class="src">${costLabel(o.cost)}</span>${showMine&&p.myVote===i?` <span class="pill ai">YOUR VOTE</span>`:""}${isLead&&p.status==="closed"?` <span class="pill active">Winner</span>`:""}</span><span class="n">${pc}% <span class="src">(${fmt(o.votes)})</span></span><span class="track"><i style="width:${pc}%"></i></span></div>`;
+  }).join("");
+}
+function updatePollNumbers(p){
+  document.querySelectorAll(`[data-res="${p.id}"]`).forEach(el=>{ el.innerHTML = resultsInner(p, el.dataset.mine==="1"); });
+  document.querySelectorAll(`[data-total="${p.id}"]`).forEach(el=>{ el.textContent = fmt(pollTotal(p)); });
+}
+function renderPolls(mode){
+  if (mode) pollMode = mode;
+  const manage = pollMode==="manage";
+  $("#pmVote").classList.toggle("hidden", manage); $("#pmManage").classList.toggle("hidden", !manage);
+  document.querySelectorAll("[data-pm]").forEach(a=>a.setAttribute("aria-current", a.dataset.pm===pollMode ? "page" : "false"));
+  $("#pollsIntro").textContent = manage
+    ? "Create polls that ask employees which rewards they'd redeem, watch the results come in, and add the winner to the Store."
+    : "Vote on the rewards you'd like to see in the Ridgeline Store, or suggest your own.";
+  if (manage) renderManage(); else renderVote();
+}
+
+/* Employee (Maya) view */
+function voteCard(p){
+  const head = `<div class="poll-head"><div><h3>${esc(p.q)}</h3><p class="sub">${esc(p.audience)} · closes ${fmtDate(p.closes)} · <span data-total="${p.id}">${fmt(pollTotal(p))}</span> votes so far</p></div><span class="pill active">Open</span></div>`;
+  let body;
+  if (p.myVote===null || p.changing){
+    const sel = p.pending ?? p.myVote;
+    body = `<fieldset class="pfs"><legend class="vh">${esc(p.q)}</legend>` +
+      p.options.map((o,i)=>`<label class="popt"><input type="radio" name="pv-${p.id}" value="${i}" ${sel===i?"checked":""}><span>${esc(o.name)}</span><span class="cost">${costLabel(o.cost)}${o.cost && o.cost<=POINTS?"<small>You could redeem this now</small>":""}</span></label>`).join("") +
+      `</fieldset><div class="poll-actions"><button class="btn sm" type="button" data-vote="${p.id}">${p.changing?"Update vote":"Submit vote"}</button>${p.changing?`<button class="linkbtn" type="button" data-cancel="${p.id}">Cancel</button>`:""}<span class="thinking" data-msg="${p.id}" style="margin:0" aria-live="polite"></span></div>`;
+  } else {
+    body = `<div data-res="${p.id}" data-mine="1">${resultsInner(p,true)}</div><div class="poll-actions"><span class="sub" style="margin:0">Thanks for voting! Results update as teammates vote.</span><button class="linkbtn" type="button" data-change="${p.id}">Change my vote</button></div>`;
+  }
+  const wi = p.writeIns ? `<form class="writein" data-wi="${p.id}" novalidate><label class="fl" for="wi-${p.id}" style="margin-top:0">Don't see a reward you'd use? Suggest one</label><div class="row"><input class="inp" id="wi-${p.id}" data-wid="${p.id}" maxlength="60" placeholder="e.g. pet insurance credit" value="${esc(p.wiDraft||"")}" autocomplete="off"><button class="btn ghost sm" type="submit">Suggest</button></div><div class="thinking" aria-live="polite">${p.wiSent?`Thanks! You suggested "${esc(p.wiSent)}". HR will see it with the poll results.`:""}</div></form>` : "";
+  return `<div class="card">${head}${body}${wi}</div>`;
+}
+function renderVote(){
+  const live = rewardPolls.filter(p=>p.status==="live"), closed = rewardPolls.filter(p=>p.status==="closed");
+  $("#voteList").innerHTML = live.length ? live.map(voteCard).join("") : `<div class="card"><p class="sub" style="font-size:13px">No open polls right now. You'll get a push notification when HR starts one.</p></div>`;
+  $("#decidedList").innerHTML = closed.length ? closed.map(p=>{
+    const w = p.options[pollLeader(p)];
+    return `<div class="sugg"><div class="grow"><b>${esc(p.q)}</b><small>Winner: ${esc(w.name)} · ${fmt(pollTotal(p))} votes</small></div>${inStore(w.name)?`<span class="pill active">In the Store</span>`:`<span class="pill quiet">Coming soon</span>`}</div>`;
+  }).join("") : `<p class="sub">Nothing decided yet.</p>`;
+}
+function submitVote(p){
+  const sel = document.querySelector(`input[name="pv-${p.id}"]:checked`);
+  if (!sel){ const m = document.querySelector(`[data-msg="${p.id}"]`); if (m) m.textContent = "Pick a reward first."; return; }
+  const i = +sel.value;
+  if (p.myVote!==null) p.options[p.myVote].votes--;
+  p.options[i].votes++; p.myVote = i; p.changing = false; p.pending = null;
+  renderVote(); renderPollCard();
+}
+function submitWriteIn(form){
+  const p = pollById(+form.dataset.wi), inp = form.querySelector("input"), v = inp.value.trim().slice(0,60);
+  if (!v){ form.querySelector(".thinking").textContent = "Type a reward idea first."; inp.focus(); return; }
+  const ex = suggestions.find(s=>s.name.toLowerCase()===v.toLowerCase());
+  if (ex){ ex.count++; ex.mine = true; } else suggestions.push({name:v, count:1, mine:true});
+  p.wiDraft = ""; p.wiSent = v;
+  renderVote();
+}
+
+/* HR admin (Alex) view */
+function renderOptRows(){
+  $("#pcOpts").innerHTML = draftOpts.map((o,i)=>`<div class="optrow"><input class="inp" data-on="${i}" value="${esc(o.name)}" placeholder="Reward ${i+1}" maxlength="60" aria-label="Reward ${i+1} name" autocomplete="off"><input class="inp" data-oc="${i}" type="number" min="0" step="100" value="${esc(o.cost)}" placeholder="Points" aria-label="Reward ${i+1} points cost"><button type="button" class="xbtn" data-rmopt="${i}" aria-label="Remove reward ${i+1}" ${draftOpts.length<=2?"disabled":""}>×</button></div>`).join("");
+  $("#pcAdd").disabled = draftOpts.length>=6;
+}
+function manageCard(p){
+  const total = pollTotal(p), w = p.options[pollLeader(p)];
+  let actions;
+  if (p.status==="live") actions = `<button class="btn ghost sm" type="button" data-close="${p.id}">Close poll</button>`;
+  else if (inStore(w.name)) actions = `<span class="pill active">✓ ${esc(w.name)} is in the Store</span>${p.addedNow?`<span class="src">Employees now see it in the Store and in Ask.</span>`:""}`;
+  else actions = `<button class="btn sm" type="button" data-addstore="${p.id}">Add "${esc(w.name)}" to the Store</button>`;
+  const pill = p.status==="live" ? `<span class="pill active"><span class="live-dot"></span>Live</span>` : `<span class="pill quiet">Closed</span>`;
+  return `<div class="card ${p.fresh?"fresh":""}"><div class="poll-head"><div><h3>${esc(p.q)}</h3><p class="sub">${esc(p.audience)} · ${p.status==="live"?"closes":"closed"} ${fmtDate(p.closes)} · <span data-total="${p.id}">${fmt(total)}</span> responses${p.writeIns?" · write-ins on":""}</p></div>${pill}</div><div data-res="${p.id}" data-mine="0">${resultsInner(p,false)}</div><div class="poll-actions">${actions}</div></div>`;
+}
+function renderManage(){
+  if (!$("#pcQ").value) $("#pcQ").value = DEFAULT_Q;
+  renderOptRows();
+  $("#manageList").innerHTML = rewardPolls.map(manageCard).join("");
+  rewardPolls.forEach(p=>{ p.fresh = false; });
+  const list = [...suggestions].sort((a,b)=>b.count-a.count);
+  $("#suggList").innerHTML = list.length ? list.map(s=>`<div class="sugg"><div class="grow"><b>${esc(s.name)}</b>${s.mine?` <span class="pill new">New</span>`:""}<small>${s.count} employee${s.count>1?"s":""} suggested this</small></div><button class="btn ghost sm" type="button" data-usesugg="${esc(s.name)}" ${s.used?"disabled":""}>${s.used?"Added ✓":"Add to poll"}</button></div>`).join("") : `<p class="sub">No suggestions yet.</p>`;
+}
+function fallbackIdeas(existing){
+  const seen = new Set(existing.map(n=>n.toLowerCase()));
+  const bankCost = n => (IDEA_BANK.find(([b])=>b.toLowerCase()===n.toLowerCase())||[0,2000])[1];
+  const fromSugg = [...suggestions].filter(s=>!s.used).sort((a,b)=>b.count-a.count).map(s=>({name:s.name, cost:bankCost(s.name)}));
+  const out = [];
+  [...fromSugg, ...IDEA_BANK.map(([name,cost])=>({name,cost}))].forEach(x=>{ const k = x.name.toLowerCase(); if (out.length<4 && !seen.has(k)){ out.push(x); seen.add(k); } });
+  return out;
+}
+async function aiRewardIdeas(){
+  const existing = [...new Set([...storeItems.map(s=>s.name), ...rewardPolls.flatMap(p=>p.options.map(o=>o.name)), ...draftOpts.map(o=>o.name.trim()).filter(Boolean)])];
+  if (!sample){ await new Promise(r=>setTimeout(r,600)); return {ideas:fallbackIdeas(existing), ai:false}; }
+  const writeIns = [...suggestions].sort((a,b)=>b.count-a.count).map(s=>`${s.name} (${s.count})`).join(", ") || "none";
+  const prompt = `You help an HR admin at Ridgeline Coffee, a coffee shop chain whose employees are mostly hourly baristas plus some office staff, build a poll that asks employees which new reward they'd like in the company's recognition Store.
+Already in the Store or in polls: ${existing.join(", ")}.
+Employee write-in suggestions with counts: ${writeIns}.
+Suggest 4 new, distinct, realistic rewards employees could redeem recognition points for. Favor ideas employees asked for. 100 points is about $1. Keep costs between 500 and 10000 points.
+Reply with only JSON: {"rewards":[{"name":"short reward name under 40 characters","cost":1500}]}`;
+  try{
+    const r = await sample(prompt, {modelTier:"quick", cache:false});
+    const m = (r.text||"").match(/\{[\s\S]*\}/);
+    const j = JSON.parse(m ? m[0] : r.text);
+    const seen = new Set(existing.map(n=>n.toLowerCase()));
+    const ideas = (j.rewards||[]).filter(x=>x && typeof x.name==="string" && x.name.trim().length>1).map(x=>({
+      name:x.name.trim().slice(0,50), cost:Math.min(15000, Math.max(300, Math.round((+x.cost||2000)/100)*100))
+    })).filter(x=>{ const k = x.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0,4);
+    if (ideas.length<2) throw new Error("too few");
+    return {ideas, ai:true};
+  }catch(e){
+    if (e && e.code==="not_granted") sample = null;
+    return {ideas:fallbackIdeas(existing), ai:false};
+  }
+}
+function publishPoll(){
+  const q = $("#pcQ").value.trim(), msg = $("#pcMsg");
+  const opts = draftOpts.map(o=>({name:o.name.trim(), cost:Math.max(0, parseInt(o.cost,10)||0)})).filter(o=>o.name);
+  const closes = $("#pcClose").value;
+  if (!q){ msg.textContent = "Add a question for employees."; $("#pcQ").focus(); return; }
+  if (opts.length<2){ msg.textContent = "Add at least 2 reward options."; return; }
+  if (!parseISO(closes) || closes<=TODAY_ISO){ msg.textContent = "Pick a closing date after today."; $("#pcClose").focus(); return; }
+  const p = {id:++pollSeq, q, audience:$("#pcAud").value, closes, status:"live", writeIns:$("#pcWI").checked, myVote:null, fresh:true, options:opts.map(o=>({...o, votes:0}))};
+  rewardPolls.unshift(p);
+  draftOpts = [{name:"",cost:""},{name:"",cost:""}]; $("#pcQ").value = DEFAULT_Q; $("#pcThinking").textContent = "";
+  renderManage(); renderPollCard();
+  msg.textContent = `Published! ${p.audience} can vote now on the Polls tab and from Home.`;
+  setTimeout(()=>simulateResponses(p), 1200);
+}
+/* Concept demo: responses from other employees trickle in after a poll is published. */
+function simulateResponses(p){
+  const target = 30 + Math.floor(Math.random()*15), w = p.options.map(()=>.4+Math.random()), sum = w.reduce((a,b)=>a+b,0);
+  let n = 0;
+  const t = setInterval(()=>{
+    if (p.status!=="live" || n>=target){ clearInterval(t); return; }
+    const k = 1 + Math.floor(Math.random()*3);
+    for (let j=0; j<k && n<target; j++, n++){
+      let r = Math.random()*sum, i = 0;
+      for (; i<w.length-1; i++){ r -= w[i]; if (r<=0) break; }
+      p.options[i].votes++;
+    }
+    updatePollNumbers(p);
+  }, 650);
+}
+
+$("#v-polls").addEventListener("change", e=>{
+  const t = e.target;
+  if (t.name && t.name.startsWith("pv-")){ const p = pollById(+t.name.slice(3)); if (p) p.pending = +t.value; }
+});
+$("#v-polls").addEventListener("input", e=>{
+  const d = e.target.dataset;
+  if (d.on!==undefined) draftOpts[+d.on].name = e.target.value;
+  if (d.oc!==undefined) draftOpts[+d.oc].cost = e.target.value;
+  if (d.wid!==undefined){ const p = pollById(+d.wid); if (p) p.wiDraft = e.target.value; }
+});
+$("#v-polls").addEventListener("submit", e=>{
+  e.preventDefault();
+  if (e.target.dataset.wi) submitWriteIn(e.target);
+  else if (e.target.id==="pcForm") publishPoll();
+});
+$("#v-polls").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.vote) submitVote(pollById(+d.vote));
+  else if (d.change){ const p = pollById(+d.change); p.changing = true; p.pending = p.myVote; renderVote(); }
+  else if (d.cancel){ const p = pollById(+d.cancel); p.changing = false; p.pending = null; renderVote(); }
+  else if (d.close){ const p = pollById(+d.close); p.status = "closed"; p.closes = TODAY_ISO; renderManage(); renderPollCard(); }
+  else if (d.addstore){
+    const p = pollById(+d.addstore), w = p.options[pollLeader(p)];
+    if (!inStore(w.name)) storeItems.unshift({name:w.name, cost:w.cost||2000, isNew:true});
+    p.addedNow = true; renderManage();
+  }
+  else if (d.usesugg){
+    const s = suggestions.find(x=>x.name===d.usesugg); if (!s) return;
+    const known = IDEA_BANK.find(([n])=>n.toLowerCase()===s.name.toLowerCase());
+    const opt = {name:s.name, cost:known ? String(known[1]) : ""};
+    const empty = draftOpts.findIndex(o=>!o.name.trim());
+    if (empty>=0) draftOpts[empty] = opt;
+    else if (draftOpts.length<6) draftOpts.push(opt);
+    else { $("#pcMsg").textContent = "A poll can have up to 6 options. Remove one first."; return; }
+    s.used = true; renderManage();
+    $("#pcMsg").textContent = `Added "${s.name}" to your new poll.`;
+  }
+  else if (d.rmopt!==undefined){ if (draftOpts.length>2){ draftOpts.splice(+d.rmopt,1); renderOptRows(); } }
+});
+$("#pcAdd").addEventListener("click", ()=>{ if (draftOpts.length<6){ draftOpts.push({name:"",cost:""}); renderOptRows(); const ins = $("#pcOpts").querySelectorAll("[data-on]"); ins[ins.length-1].focus(); } });
+$("#pcAI").addEventListener("click", async ()=>{
+  const b = $("#pcAI"); b.disabled = true; $("#pcThinking").textContent = "✦ Finding reward ideas…";
+  const {ideas, ai} = await aiRewardIdeas();
+  const filled = draftOpts.filter(o=>o.name.trim());
+  ideas.forEach(x=>{ if (filled.length<6 && !filled.some(o=>o.name.toLowerCase()===x.name.toLowerCase())) filled.push({name:x.name, cost:String(x.cost)}); });
+  while (filled.length<2) filled.push({name:"",cost:""});
+  draftOpts = filled;
+  suggestions.forEach(s=>{ if (draftOpts.some(o=>o.name.toLowerCase()===s.name.toLowerCase())) s.used = true; });
+  renderManage();
+  $("#pcThinking").textContent = ai
+    ? "Suggested by AI from your Store, open polls and employee write-ins. Edit anything before publishing."
+    : "Suggested from employee write-ins and rewards popular with hourly teams (AI unavailable here). Edit anything before publishing.";
+  b.disabled = false;
+});
+
+/* ---------- Trophy Studio (Jordan) ---------- */
+const T_SHAPES = ["cup","peak","star","tower","orb"], T_MATS = ["gold","silver","bronze","crystal","plum"];
+const T_TOPS = ["none","coffee","bean","star","flame","mountain"], T_BASES = ["walnut","black","marble","plum"];
+const T_TXT = {
+  shape:{cup:["Cup","two-handled cup"], peak:["Summit","mountain summit"], star:["North Star","star on a column"], tower:["Spire","faceted spire"], orb:["Orbit","orb with an orbit ring"]},
+  material:{gold:["Gold","Polished gold"], silver:["Silver","Brushed silver"], bronze:["Bronze","Hand-finished bronze"], crystal:["Crystal","Clear crystal"], plum:["Plum Enamel","Plum enamel"]},
+  base:{walnut:"walnut", black:"matte black", marble:"white marble", plum:"plum lacquer"},
+  topper:{none:"", coffee:"an espresso cup", bean:"a coffee bean", star:"a star", flame:"a flame", mountain:"a mountain peak"}
+};
+const T_MAT_COL = {gold:["#fff2c2","#f3d27a","#c9971f","#7d5a0e"], silver:["#ffffff","#e2e2e8","#a9a9b4","#62626e"], bronze:["#ffd9b5","#e3a66b","#a8642c","#5e3412"], crystal:["#f4fbff","#cfe9f9","#93c8ea","#e3f4ff"], plum:["#f09ac4","#c0558b","#8c2b5b","#4f1531"]};
+const T_BASE_COL = {walnut:["#94603a","#4f2b15"], black:["#46464c","#141416"], marble:["#ffffff","#d4d4da"], plum:["#9a3566","#4a1530"]};
+const T_ACCENTS = [["plum","#8c2b5b"],["purple","#6b3fa0"],["crimson","#a3203a"],["red","#b8322f"],["navy","#22346b"],["blue","#2f5fb3"],["teal","#1f8a8a"],["green","#2e7d4f"],["orange","#d9772b"],["pink","#cf5f95"]];
+const T_IDEAS = ["A gold mountain peak with an espresso cup on top, on a walnut base","Sleek crystal spire with a plum logo medallion on black","Classic bronze cup with a flame on top and a marble base","Silver star for our holiday rush heroes with teal accents"];
+const BUDGETS = {u150:["under $150",150], b300:["$150 to $300",300], b600:["$300 to $600",600], o600:["$600 or more",Infinity], unsure:["not sure yet",Infinity]};
+const trophy = {title:"Holiday Rush Heroes", team:"Store #14", year:"2026", names:new Set(["priya","lena","sam","dev"]), photos:{}, concepts:[], pick:0, ai:false};
+const trophyReqs = [];
+
+const T_TOPWORD = {none:"", coffee:"Espresso ", bean:"Bean ", star:"Star ", flame:"Flame ", mountain:"Ridge "};
+const tName = s => `${T_TXT.material[s.material][0]} ${T_TOPWORD[s.topper]}${T_TXT.shape[s.shape][0]}`;
+const tBlurb = s => `${T_TXT.material[s.material][1]} ${T_TXT.shape[s.shape][1]} on a ${T_TXT.base[s.base]} base${s.topper!=="none"?`, topped with ${T_TXT.topper[s.topper]}`:""}, with the Ridgeline logo medallion.`;
+function parsePrompt(text){
+  const t = text.toLowerCase(), has = re => re.test(t);
+  const ts = t.replace(/(coffee|espresso|latte|tea)\s+cups?/g, "coffee"); // "coffee cup" is a topper, not the trophy shape
+  const material = has(/crystal|glass|acrylic|clear|\bice\b/) ? "crystal" : has(/silver|chrome|steel|platinum|nickel/) ? "silver" : has(/bronze|copper/) ? "bronze" : has(/gold|golden|brass/) ? "gold" : has(/plum|purple|enamel|magenta/) ? "plum" : null;
+  const shape = /mountain|peak|summit|ridge|alpine/.test(ts) ? "peak" : /\bstar/.test(ts) ? "star" : /\borb|globe|sphere|\bball|planet/.test(ts) ? "orb" : /tower|obelisk|spire|pillar|column|tall|sleek|modern|minimal/.test(ts) ? "tower" : /\bcup|chalice|classic|handles|traditional/.test(ts) ? "cup" : null;
+  const topper = has(/coffee|espresso|latte|\bmug|cappuccino/) ? "coffee" : has(/\bbeans?\b/) ? "bean" : has(/flame|fire|torch|spark|blaze/) ? "flame" : (has(/\bstar/) && shape!=="star") ? "star" : (has(/mountain|peak/) && shape!=="peak") ? "mountain" : null;
+  const base = has(/walnut|wood|oak|rustic|cherry/) ? "walnut" : has(/marble|stone|granite/) ? "marble" : has(/black|matte|ebony|onyx/) ? "black" : null;
+  const acc = T_ACCENTS.find(([w])=>new RegExp("\\b"+w).test(t));
+  return {material, shape, topper, base, accent: acc ? acc[1] : null};
+}
+function fallbackConcepts(text){
+  const p = parsePrompt(text);
+  let seed = 0; for (const ch of text) seed = (seed*31 + ch.charCodeAt(0)) >>> 0;
+  const alt = (arr, cur, k) => { const o = arr.filter(x=>x!==cur); return o[(seed+k) % o.length]; };
+  const material = p.material || ["gold","silver","crystal","bronze"][seed % 4];
+  const a = {shape: p.shape || T_SHAPES[seed % 5], material, topper: p.topper || "none", base: p.base || (material==="crystal"||material==="silver" ? "black" : "walnut"), accent: p.accent || "#8c2b5b"};
+  const b = p.shape ? {...a, material: alt(T_MATS, a.material, 1)} : {...a, shape: alt(T_SHAPES, a.shape, 1)};
+  let c = p.material
+    ? (p.shape ? {...a, base: alt(T_BASES, a.base, 2), topper: alt(T_TOPS, a.topper, 2)} : {...a, shape: alt(T_SHAPES.filter(s=>s!==b.shape), a.shape, 2)})
+    : {...a, material: alt(T_MATS.filter(m=>m!==b.material), a.material, 2), base: alt(T_BASES, a.base, 1)};
+  return [a,b,c].map(s=>({...s, name:tName(s), blurb:tBlurb(s)}));
+}
+async function aiTrophy(text){
+  const fb = fallbackConcepts(text);
+  if (!sample){ await new Promise(r=>setTimeout(r,700)); return {concepts:fb, ai:false}; }
+  const prompt = `You are an awards designer at O.C. Tanner turning a customer's idea into trophy concepts.
+Customer: Ridgeline Coffee, a coffee shop chain whose logo is a mountain ridge line. Award: "${trophy.title}" for ${trophy.team}.
+Their idea: "${text}"
+Return 3 distinct concepts. Concept 1 should match the idea most closely. Concepts 2 and 3 are creative variations.
+Use only these options for each concept:
+shape: cup | peak | star | tower | orb (cup = classic two-handled cup, peak = mountain summit, star = star on a column, tower = tall faceted spire, orb = sphere on a stand)
+material: gold | silver | bronze | crystal | plum (plum = plum enamel)
+topper: none | coffee | bean | star | flame | mountain
+base: walnut | black | marble | plum
+accent: a hex color for the logo medallion
+name: a 2 to 3 word concept name. blurb: one sentence under 25 words.
+Reply with only JSON: {"concepts":[{"name":"...","blurb":"...","shape":"...","material":"...","topper":"...","base":"...","accent":"#rrggbb"}]}`;
+  try{
+    const r = await sample(prompt, {modelTier:"quick", cache:false});
+    const m = (r.text||"").match(/\{[\s\S]*\}/);
+    const list = (JSON.parse(m ? m[0] : r.text).concepts || []).slice(0,3);
+    if (!list.length) throw new Error("empty");
+    const concepts = fb.map((f,i)=>{
+      const c = list[i]; if (!c) return f;
+      const s = {shape:T_SHAPES.includes(c.shape)?c.shape:f.shape, material:T_MATS.includes(c.material)?c.material:f.material, topper:T_TOPS.includes(c.topper)?c.topper:f.topper, base:T_BASES.includes(c.base)?c.base:f.base, accent:/^#[0-9a-f]{6}$/i.test(c.accent||"")?c.accent:f.accent};
+      s.name = typeof c.name==="string" && c.name.trim() ? c.name.trim().slice(0,32) : tName(s);
+      s.blurb = typeof c.blurb==="string" && c.blurb.trim() ? c.blurb.trim().slice(0,160) : tBlurb(s);
+      return s;
+    });
+    return {concepts, ai:true};
+  }catch(e){
+    if (e && e.code==="not_granted") sample = null;
+    return {concepts:fb, ai:false};
+  }
+}
+
+/* SVG trophy renderer. Every render gets its own id prefix so gradients never collide. */
+let svgSeq = 0;
+const n1 = v => Math.round(v*10)/10;
+const ridgePath = r => `M${n1(-.62*r)},${n1(.3*r)} L${n1(-.25*r)},${n1(-.2*r)} L${n1(-.05*r)},${n1(.02*r)} L${n1(.22*r)},${n1(-.38*r)} L${n1(.62*r)},${n1(.3*r)}`;
+const starPts = (cx,cy,R,r) => Array.from({length:10},(_,i)=>{ const a = -Math.PI/2 + i*Math.PI/5, k = i%2 ? r : R; return `${n1(cx+k*Math.cos(a))},${n1(cy+k*Math.sin(a))}`; }).join(" ");
+function logoMark(r, ring, line){ return `<circle r="${r}" fill="none" stroke="${ring}" stroke-width="${n1(r*.15)}"/><path d="${ridgePath(r)}" fill="none" stroke="${line}" stroke-width="${n1(r*.17)}" stroke-linejoin="round" stroke-linecap="round"/>`; }
+function logoMini(){
+  return `<svg width="172" height="30" viewBox="0 0 172 30" role="img" aria-label="Ridgeline Coffee logo"><g transform="translate(14,15)">${logoMark(11,"#8c2b5b","#8c2b5b")}</g><text x="31" y="20" font-family="Open Sans, sans-serif" font-size="15" fill="#8c2b5b"><tspan font-weight="800">RIDGELINE</tspan><tspan font-weight="400" fill="#333" dx="3">coffee</tspan></text></svg>`;
+}
+function fitText(txt, x, y, fs, maxW, attrs, bold){
+  const est = txt.length * fs * (bold ? .66 : .56);
+  return `<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle" ${attrs}${est>maxW?` textLength="${maxW}" lengthAdjust="spacingAndGlyphs"`:""}>${esc(txt)}</text>`;
+}
+function wrapNames(names, max){
+  const lines = []; let cur = "";
+  names.forEach(n=>{ const add = cur ? cur+" · "+n : n; if (add.length>max && cur){ lines.push(cur); cur = n; } else cur = add; });
+  if (cur) lines.push(cur);
+  return lines.slice(0,3);
+}
+function topperSVG(type, F, D, st){
+  const g = {
+    coffee:`<ellipse cx="0" cy="-2" rx="22" ry="4" fill="${F}"${st}/><path d="M-15,-30 L15,-30 L11,-5 Q0,0 -11,-5 Z" fill="${F}"${st}/><path d="M14,-25 a7,7 0 0 1 0,13" fill="none" stroke="${D}" stroke-width="3.5"/><path d="M-5,-36 q-4,-6 0,-12 M5,-36 q-4,-6 0,-12" fill="none" stroke="${F}" stroke-width="2.5" stroke-linecap="round"/>`,
+    bean:`<g transform="translate(0,-20) rotate(25)"><ellipse rx="13" ry="18" fill="${F}"${st}/><path d="M0,-16 C-7,-6 7,6 0,16" fill="none" stroke="${D}" stroke-width="3"/></g>`,
+    star:`<polygon points="${starPts(0,-20,20,8.5)}" fill="${F}"${st}/>`,
+    flame:`<path d="M0,-44 C12,-30 18,-20 14,-10 C11,-2 5,0 0,0 C-5,0 -11,-2 -14,-10 C-18,-20 -6,-26 0,-44 Z" fill="${F}"${st}/><path d="M0,-26 C6,-18 8,-12 6,-7 C4,-3 -4,-3 -6,-7 C-8,-12 -4,-16 0,-26Z" fill="#fff" opacity=".35"/>`,
+    mountain:`<path d="M-22,0 L-8,-26 L0,-16 L10,-36 L24,0 Z" fill="${F}"${st}/><path d="M10,-36 L4,-25 L9,-27 L13,-23 L16,-28 Z" fill="#fff" opacity=".6"/>`
+  };
+  return g[type] || "";
+}
+function emblemSVG(x, y, r, accent, D, cr){
+  return `<g transform="translate(${x},${y})"><circle r="${r+3}" fill="${D}"/><circle r="${r}" fill="${accent}"${cr?' fill-opacity=".85"':""}/><path d="${ridgePath(r)}" fill="none" stroke="#fff" stroke-width="${n1(r*.14)}" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${n1(r*.34)}" cy="${n1(-r*.5)}" r="${n1(r*.1)}" fill="#f3d27a"/></g>`;
+}
+function trophySVG(spec, d, label){
+  const u = "tz" + (++svgSeq), hasPh = d.photos.length > 0;
+  const head = `<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" font-family="Open Sans, sans-serif" ${label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`}>`;
+  const bgDefs = `<linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1022"/><stop offset="1" stop-color="#110710"/></linearGradient><radialGradient id="${u}sp" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
+  const logo = `<g transform="translate(200,34)"><g transform="translate(-92,0)">${logoMark(13,"#f3d27a","#fff")}</g><text x="-72" y="6.5" font-size="18" fill="#fff" letter-spacing=".5"><tspan font-weight="800">RIDGELINE</tspan><tspan font-weight="400" fill="#e7c3d5" dx="5">coffee</tspan></text></g>`;
+  const stage = `<rect width="400" height="460" fill="url(#${u}bg)"/><ellipse cx="200" cy="230" rx="190" ry="210" fill="url(#${u}sp)"/>`;
+  if (!spec){
+    return `${head}<defs>${bgDefs}</defs>${stage}${logo}<g transform="translate(200,64) scale(1.06)" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="5 5"><path d="M-60,62 L60,62 C60,128 34,164 0,166 C-34,164 -60,128 -60,62 Z"/><path d="M-58,78 C-96,78 -98,132 -36,140 M58,78 C96,78 98,132 36,140"/><path d="M-8,170 L8,170 L8,220 L-8,220 Z M-38,232 L38,232"/><rect x="-96" y="248" width="192" height="92" rx="3"/></g><text x="200" y="182" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" opacity=".85">Your designs appear here</text><text x="200" y="203" text-anchor="middle" fill="#fff" font-size="11.5" opacity=".6">Describe a trophy, then press Generate designs</text></svg>`;
+  }
+  const M = T_MAT_COL[spec.material], B = T_BASE_COL[spec.base], cr = spec.material==="crystal";
+  const silverPlate = spec.material==="silver" || cr;
+  const plate = silverPlate ? ["#f7f7fa","#b4b4bf"] : ["#fbe9ad","#cf9f35"], ink = silverPlate ? "#2c2c36" : "#3a2a0c";
+  const so = cr ? [.92,.62,.55,.85] : [1,1,1,1];
+  const F = `url(#${u}m)`, D = `url(#${u}d)`, st = cr ? ` stroke="#fff" stroke-opacity=".75" stroke-width="1.2"` : "";
+  const shade = cr ? `fill="#fff" opacity=".22"` : `fill="#000" opacity=".16"`;
+  // photo row geometry (in stage coordinates)
+  const nP = d.photos.length, gap = nP ? Math.min(64, 360/nP) : 0, pr = nP ? Math.min(24, gap/2-4) : 0, px0 = 200 - gap*(nP-1)/2, py = 392;
+  const defs = `<defs>${bgDefs}<linearGradient id="${u}m" x1="0" y1="0" x2="1" y2=".35">${M.map((c,i)=>`<stop offset="${[0,.32,.68,1][i]}" stop-color="${c}" stop-opacity="${so[i]}"/>`).join("")}</linearGradient><linearGradient id="${u}d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${M[2]}"/><stop offset="1" stop-color="${M[3]}"/></linearGradient><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${B[0]}"/><stop offset="1" stop-color="${B[1]}"/></linearGradient><linearGradient id="${u}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${plate[0]}"/><stop offset="1" stop-color="${plate[1]}"/></linearGradient>${d.photos.map((_,i)=>`<clipPath id="${u}c${i}"><circle cx="${n1(px0+i*gap)}" cy="${py}" r="${n1(pr)}"/></clipPath>`).join("")}</defs>`;
+
+  // Body, in local coordinates: x centered on 0, body sits on y=232, base runs 232..340.
+  let body = "", topAt = null;
+  if (spec.shape==="cup"){
+    body = `<path d="M-38,232 L38,232 L26,218 L-26,218 Z" fill="${F}"${st}/><rect x="-8" y="170" width="16" height="50" fill="${F}"${st}/><ellipse cx="0" cy="178" rx="14" ry="6" fill="${D}"/>`
+      + `<path d="M-58,78 C-96,78 -98,132 -36,140 M58,78 C96,78 98,132 36,140" fill="none" stroke="${F}" stroke-width="8" stroke-linecap="round"/>`
+      + `<path d="M-60,62 L60,62 C60,128 34,164 0,166 C-34,164 -60,128 -60,62 Z" fill="${F}"${st}/><path d="M8,62 L60,62 C60,128 34,164 0,166 Z" ${shade}/>`
+      + (spec.topper!=="none" ? `<path d="M-56,62 Q0,26 56,62 Z" fill="${F}"${st}/>` : `<ellipse cx="0" cy="62" rx="60" ry="9" fill="${D}"/>`)
+      + `<ellipse cx="-34" cy="96" rx="7" ry="22" fill="#fff" opacity=".28"/>` + emblemSVG(0,108,22,spec.accent,D,cr);
+    topAt = [0,46];
+  } else if (spec.shape==="peak"){
+    body = `<path d="M-88,232 L-44,128 L-24,158 L8,58 L44,140 L62,112 L92,232 Z" fill="${F}"${st}/><path d="M8,58 L44,140 L62,112 L92,232 L8,232 Z" ${shade}/><path d="M8,58 L-4,84 L4,80 L10,90 L18,78 L24,84 Z" fill="#fff" opacity=".6"/><path d="M-44,128 L-50,142 L-44,139 L-38,144 Z" fill="#fff" opacity=".5"/>` + emblemSVG(0,186,20,spec.accent,D,cr);
+    topAt = [8,60];
+  } else if (spec.shape==="star"){
+    body = `<path d="M-30,232 L30,232 L20,220 L-20,220 Z" fill="${F}"${st}/><rect x="-10" y="148" width="20" height="74" fill="${F}"${st}/><ellipse cx="0" cy="150" rx="18" ry="6" fill="${D}"/><polygon points="${starPts(0,92,62,26)}" fill="${F}"${st}/><polygon points="${starPts(0,92,34,14)}" fill="#fff" opacity=".16"/>` + emblemSVG(0,94,17,spec.accent,D,cr);
+    topAt = spec.topper==="star" ? null : [0,32];
+  } else if (spec.shape==="tower"){
+    body = `<path d="M-34,232 L-22,44 L0,18 L22,44 L34,232 Z" fill="${F}"${st}/><path d="M0,18 L22,44 L34,232 L0,232 Z" ${shade}/><path d="M-14,60 L-20,200" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>` + emblemSVG(0,150,18,spec.accent,D,cr);
+    topAt = [0,20];
+  } else {
+    body = `<path d="M-34,232 C-22,214 -14,206 -14,192 L14,192 C14,206 22,214 34,232 Z" fill="${F}"${st}/><ellipse cx="0" cy="192" rx="22" ry="6" fill="${D}"/><circle cx="0" cy="124" r="66" fill="${F}"${st}/><circle cx="18" cy="140" r="56" ${shade}/><ellipse cx="0" cy="124" rx="86" ry="20" fill="none" stroke="${D}" stroke-width="3.5" transform="rotate(-14 0 124)"/><ellipse cx="-24" cy="98" rx="18" ry="11" fill="#fff" opacity=".35"/>` + emblemSVG(0,124,24,spec.accent,D,cr);
+    topAt = [0,60];
+  }
+  const topper = spec.topper!=="none" && topAt ? `<g transform="translate(${topAt[0]},${topAt[1]}) scale(${spec.shape==="tower"?.7:.85})">${topperSVG(spec.topper,F,D,st)}</g>` : "";
+
+  // Base with logo cap and engraved plaque
+  const veins = spec.base==="marble" ? `<path d="M-90,262 C-50,280 -30,250 10,276 S70,300 92,284 M-80,330 C-40,312 0,336 40,318" fill="none" stroke="#a9a9b4" stroke-width="1.2" opacity=".6"/>` : "";
+  const sub = [d.team, d.year].filter(s=>String(s).trim()).join(" · ");
+  const lines = wrapNames(d.names, 34);
+  const eng = `fill="${ink}" opacity=".9"`;
+  let ty = d.names.length ? 275 : 290;
+  let plaqueText = fitText((d.title||"").toUpperCase(), 0, ty, 10.5, 146, `${eng} font-weight="800" letter-spacing="1"`, true);
+  if (sub) plaqueText += fitText(sub, 0, ty += 12.5, 7.5, 146, `${eng} font-weight="600"`);
+  if (lines.length){ plaqueText += `<path d="M-40,${ty+5} L40,${ty+5}" stroke="${ink}" stroke-opacity=".35" stroke-width=".7"/>`; ty += 6; lines.forEach(l=>{ plaqueText += fitText(l, 0, ty += 9.5, 6.8, 146, eng); }); }
+  const base = `<ellipse cx="0" cy="341" rx="118" ry="9" fill="#000" opacity=".45"/><rect x="-96" y="248" width="192" height="92" rx="3" fill="url(#${u}b)"/>${veins}<rect x="-96" y="248" width="192" height="4" fill="#fff" opacity=".14"/><rect x="-72" y="232" width="144" height="16" rx="2" fill="url(#${u}b)"/><text x="0" y="243" text-anchor="middle" font-size="6.5" font-weight="700" letter-spacing="2.2" fill="${plate[0]}" opacity=".85">RIDGELINE COFFEE</text><rect x="-80" y="258" width="160" height="74" rx="2" fill="url(#${u}p)"/><rect x="-77" y="261" width="154" height="68" rx="1.5" fill="none" stroke="#000" stroke-opacity=".25" stroke-width=".8"/>${plaqueText}`;
+
+  const k = hasPh ? .86 : 1.06, ty0 = hasPh ? 60 : 64;
+  const sparkle = (x,y,s) => `<path d="M${x},${y-s} L${x+s*.28},${y-s*.28} L${x+s},${y} L${x+s*.28},${y+s*.28} L${x},${y+s} L${x-s*.28},${y+s*.28} L${x-s},${y} L${x-s*.28},${y-s*.28} Z" fill="#f3d27a" opacity=".8"/>`;
+  const sparkles = sparkle(76,118,7) + sparkle(328,92,6) + sparkle(318,232,5) + sparkle(92,250,4.5) + sparkle(300,160,3.5);
+  const photos = d.photos.map((ph,i)=>{ const x = n1(px0+i*gap); return `<circle cx="${x}" cy="${py}" r="${n1(pr+2.5)}" fill="#2d1022" stroke="#f3d27a" stroke-width="2"/><image href="${ph.src}" x="${n1(x-pr)}" y="${n1(py-pr)}" width="${n1(pr*2)}" height="${n1(pr*2)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${u}c${i})"/><text x="${x}" y="${n1(py+pr+15)}" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">${esc(ph.first)}</text>`; }).join("");
+  return `${head}${defs}${stage}${logo}${sparkles}<g transform="translate(200,${ty0}) scale(${k})">${base}${body}${topper}</g>${photos}</svg>`;
+}
+
+function compData(){
+  const ids = teamOrder.filter(id=>trophy.names.has(id));
+  return {title:trophy.title, team:trophy.team, year:trophy.year, names:ids.map(id=>people[id].name), photos:ids.filter(id=>trophy.photos[id]).map(id=>({first:people[id].first, src:trophy.photos[id]}))};
+}
+function loadPhoto(file){
+  return new Promise((res,rej)=>{
+    if (!file || !/^image\//.test(file.type)) return rej(new Error("not an image"));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = ()=>{
+      // square crop, biased toward the top so faces stay in frame, downscaled to keep memory small
+      const s = 256, k = Math.min(img.width, img.height), c = document.createElement("canvas");
+      c.width = c.height = s;
+      c.getContext("2d").drawImage(img, (img.width-k)/2, (img.height-k)*.25, k, k, 0, 0, s, s);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", .85));
+    };
+    img.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error("unreadable")); };
+    img.src = url;
+  });
+}
+function renderTrophy(){
+  $("#tMates").innerHTML = teamOrder.map(id=>{ const p = people[id]; return `<label class="mate"><input type="checkbox" data-mate="${id}" ${trophy.names.has(id)?"checked":""}><span class="av" style="background:${p.color};width:24px;height:24px;font-size:10px">${initials(p.name)}</span><span>${p.name}</span></label>`; }).join("");
+  renderPhotos(); renderStage(); renderReqs();
+}
+function renderPhotos(){
+  const ids = teamOrder.filter(id=>trophy.names.has(id));
+  $("#tPhotos").innerHTML = ids.length ? ids.map(id=>{
+    const p = people[id], src = trophy.photos[id];
+    return `<div class="ph-row">${src?`<img class="ph-img" src="${src}" alt="Photo of ${p.name}">`:`<span class="av" style="background:${p.color}">${initials(p.name)}</span>`}<span class="grow"><b>${p.name}</b><small>${src?"Photo added":"No photo yet"}</small></span><label class="btn ghost sm ph-btn">${src?"Change":"Add photo"}<input type="file" accept="image/*" class="vh" data-photo="${id}" aria-label="${src?"Change":"Add"} photo of ${p.name}"></label>${src?`<button type="button" class="linkbtn" data-rmphoto="${id}" aria-label="Remove photo of ${p.name}">Remove</button>`:""}</div>`;
+  }).join("") : `<p class="sub">Select teammates in step 2 to add their photos.</p>`;
+}
+function renderStage(){
+  const s = trophy.concepts[trophy.pick], d = compData();
+  $("#tStage").innerHTML = trophySVG(s||null, d, s ? `${s.name} trophy concept with the Ridgeline logo, engraved ${d.title}${d.photos.length?`, shown with ${d.photos.length} team photo${d.photos.length>1?"s":""}`:""}` : "Empty trophy preview");
+  $("#tName").textContent = s ? s.name : "Your design";
+  $("#tBlurb").textContent = s ? s.blurb : "Describe a trophy and press Generate designs. Your concepts appear here with your team and the Ridgeline logo.";
+  $("#tSrc").classList.toggle("hidden", !s); $("#tSrc").textContent = trophy.ai ? "AI CONCEPT" : "CONCEPT";
+  $("#tConcepts").innerHTML = trophy.concepts.map((x,i)=>`<button type="button" data-pick="${i}" aria-pressed="${i===trophy.pick}" aria-label="Concept ${"ABC"[i]}: ${esc(x.name)}">${trophySVG(x,d)}<span>${"ABC"[i]} · ${esc(x.name)}</span></button>`).join("");
+  $("#tReq").disabled = !s;
+}
+async function genTrophy(){
+  const text = $("#tPrompt").value.trim();
+  if (!text){ $("#tThinking").textContent = "Describe the trophy you have in mind, or tap an idea above."; $("#tPrompt").focus(); return; }
+  $("#tGen").disabled = true; $("#tThinking").textContent = "✦ Designing 3 concepts…";
+  const {concepts, ai} = await aiTrophy(text);
+  trophy.concepts = concepts; trophy.pick = 0; trophy.ai = ai;
+  $("#tGen").disabled = false; $("#tGen").textContent = "✦ Generate new designs";
+  $("#tThinking").textContent = ai
+    ? "Designed by AI from your prompt. Pick a concept, or change your idea and generate again."
+    : "Designed by the built-in generator from keywords in your prompt (AI unavailable here). Pick a concept, or change your idea and generate again.";
+  renderStage();
+}
+function buildReply(r){
+  const s = r.spec, rng = {gold:[210,290], silver:[160,230], bronze:[140,200], crystal:[180,250], plum:[150,220]}[s.material];
+  let [lo,hi] = rng;
+  if (r.photos){ lo += 20; hi += 35; }
+  const vol = r.qty>=10; if (vol){ lo = Math.round(lo*.88/5)*5; hi = Math.round(hi*.88/5)*5; }
+  const days = Math.round((parseISO(r.date) - DEMO_TODAY)/864e5);
+  const ps = [`Hi Jordan, thanks for sending over <b>${esc(s.name)}</b> for ${esc(r.d.title||"your team")}. Our studio can make this.`];
+  ps.push(`<b>Estimate:</b> $${lo} to $${hi} per trophy${r.qty>1?` (about $${fmt(lo*r.qty)} to $${fmt(hi*r.qty)} for ${r.qty})`:""}${vol?", including volume pricing":""}.`);
+  const how = {crystal:"We'd laser-etch the Ridgeline ridge mark and your engraving into optical crystal.", gold:"We'd cast the figure and hand-finish it in gold plate, with the Ridgeline logo in enamel on the medallion.", silver:"We'd cast the figure in brushed silver plate, with the Ridgeline logo in enamel on the medallion.", bronze:"We'd cast the figure in solid bronze with a hand-rubbed finish and an enamel Ridgeline medallion.", plum:"We'd color-match the plum enamel to Ridgeline's brand color and fire it over a metal core."}[s.material];
+  ps.push(how + (r.photos ? ` The ${r.photos} team photo${r.photos>1?"s":""} would be printed on a ${s.material==="silver"||s.material==="crystal"?"brushed silver":"brass"} plate on the back of the base.` : ""));
+  ps.push(days < 21
+    ? `<b>Timing:</b> ${fmtDate(r.date)} is ${days} day${days===1?"":"s"} away, which is tight for a custom piece. We can make it with rush production (+15%), or deliver about a week later at standard pricing.`
+    : `<b>Timing:</b> Standard production takes about 3 weeks, so it will reach Store #14 before ${fmtDate(r.date)}.`);
+  const [bLabel, bMax] = BUDGETS[r.budget];
+  if (lo > bMax){
+    const alt = s.material==="bronze" ? null : {lo:140+(r.photos?20:0), hi:200+(r.photos?35:0)};
+    ps.push(`<b>Budget:</b> This comes in above your ${bLabel} budget. ${alt ? `The same design in bronze would bring it ${alt.lo<=bMax?"within budget":"closer"}, at about $${alt.lo} to $${alt.hi}.` :"A smaller base and a printed plaque would bring it closer."}`);
+  }
+  if (r.notes) ps.push(`About your note ("${esc(r.notes.slice(0,120))}${r.notes.length>120?"…":""}"): we'll show that in the proof.`);
+  ps.push("If this looks good, approve the proposal and I'll send a final proof before we start production.");
+  return ps.map(p=>`<p>${p}</p>`).join("");
+}
+function renderReqs(){
+  if (!trophyReqs.length){ $("#tReqs").innerHTML = `<p class="sub" style="margin-top:6px">No requests yet. Generate a design and send it to O.C. Tanner.</p>`; return; }
+  const steps = ["Submitted","In review","Proposal ready","Approved"];
+  $("#tReqs").innerHTML = trophyReqs.map(r=>{
+    const st = steps.map((s,i)=>`<li class="${i<r.status||r.status===3?"done":i===r.status?"cur":""}">${s}</li>`).join("");
+    const budget = BUDGETS[r.budget][0];
+    let detail = "";
+    if (r.status===0) detail = `<p class="sub" style="margin-top:10px">Sent to O.C. Tanner Awards Design. Waiting for a designer to pick it up.</p>`;
+    else if (r.status===1) detail = `<p class="sub" style="margin-top:10px">Riley Chen, an O.C. Tanner awards designer, is reviewing your design.</p>`;
+    else {
+      detail = `<div class="reply"><div class="reply-h"><span class="av" style="background:#1f6f78;width:28px;height:28px;font-size:11px">RC</span><div><b>Riley Chen</b><div class="src">Awards Designer, O.C. Tanner</div></div><span class="pill quiet">Sample reply</span></div>${r.reply}</div>`;
+      detail += r.status===2
+        ? `<div class="poll-actions"><button class="btn sm" type="button" data-approve="${r.id}">Approve proposal</button></div>`
+        : `<p class="sub" style="margin-top:10px;color:var(--good);font-weight:600">✓ Approved. Riley will send a final proof before production starts.</p>`;
+    }
+    return `<div class="req"><div class="req-top"><div class="req-thumb">${r.thumb}</div><div class="grow"><b>${esc(r.spec.name)}</b> <span class="src">${r.id}</span><div class="src">${r.qty} × trophy · needed by ${fmtDate(r.date)} · ${esc(budget)} each${r.photos?` · ${r.photos} photo${r.photos>1?"s":""} attached`:""}</div></div></div><ol class="rsteps">${st}</ol>${detail}</div>`;
+  }).join("");
+}
+function closeT(){ $("#tBg").classList.remove("on"); }
+
+$("#tLogoMini").innerHTML = logoMini();
+$("#tIdeas").insertAdjacentHTML("beforeend", T_IDEAS.map(t=>`<button class="chip" type="button">${esc(t)}</button>`).join(""));
+$("#tIdeas").addEventListener("click", e=>{ const c = e.target.closest(".chip"); if (!c) return; $("#tPrompt").value = c.textContent; $("#tPrompt").focus(); });
+$("#tGen").addEventListener("click", genTrophy);
+[["#tTitleIn","title"],["#tTeamIn","team"],["#tYearIn","year"]].forEach(([s,k])=>$(s).addEventListener("input", e=>{ trophy[k] = e.target.value; renderStage(); }));
+$("#tMates").addEventListener("change", e=>{ const id = e.target.dataset.mate; if (!id) return; if (e.target.checked) trophy.names.add(id); else trophy.names.delete(id); renderPhotos(); renderStage(); });
+$("#tPhotos").addEventListener("change", async e=>{
+  const id = e.target.dataset.photo; if (!id || !e.target.files.length) return;
+  try { trophy.photos[id] = await loadPhoto(e.target.files[0]); $("#tPhotoMsg").textContent = ""; }
+  catch(_) { $("#tPhotoMsg").textContent = "That file couldn't be read as an image. Try a JPG or PNG."; return; }
+  renderPhotos(); renderStage();
+});
+$("#tPhotos").addEventListener("click", e=>{ const b = e.target.closest("[data-rmphoto]"); if (!b) return; delete trophy.photos[b.dataset.rmphoto]; renderPhotos(); renderStage(); });
+$("#tConcepts").addEventListener("click", e=>{ const b = e.target.closest("[data-pick]"); if (!b) return; trophy.pick = +b.dataset.pick; renderStage(); });
+$("#tReq").addEventListener("click", ()=>{
+  const s = trophy.concepts[trophy.pick]; if (!s) return;
+  const d = compData();
+  $("#tSum").innerHTML = `<div class="req-thumb">${trophySVG(s,d)}</div><div><b>${esc(s.name)}</b><div class="src">${esc(d.title)} · ${esc(d.team)} · ${d.names.length} name${d.names.length===1?"":"s"} engraved${d.photos.length?` · ${d.photos.length} photo${d.photos.length>1?"s":""}`:""}</div><div class="src">To: O.C. Tanner Awards Design</div></div>`;
+  $("#tPhRow").classList.toggle("hidden", !d.photos.length);
+  $("#tPhLbl").textContent = `Include the ${d.photos.length} team photo${d.photos.length>1?"s":""} so O.C. Tanner can print or etch them`;
+  $("#tFormMsg").textContent = "";
+  $("#tForm").classList.remove("hidden"); $("#tSent").classList.add("hidden"); $("#tBg").classList.add("on");
+  setTimeout(()=>$("#tQty").focus(), 50);
+});
+$("#tForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const date = $("#tDate").value;
+  if (!parseISO(date) || date<=TODAY_ISO){ $("#tFormMsg").textContent = "Pick a needed-by date after today."; $("#tDate").focus(); return; }
+  const s = trophy.concepts[trophy.pick], d = compData();
+  const r = {id:"OCT-"+(4821+trophyReqs.length), spec:{...s}, d, date, qty:Math.max(1, Math.min(500, parseInt($("#tQty").value,10)||1)), budget:$("#tBudget").value, notes:$("#tNotes").value.trim(), photos:$("#tIncPhotos").checked ? d.photos.length : 0, status:0};
+  r.thumb = trophySVG(r.spec, r.d);
+  trophyReqs.unshift(r); renderReqs();
+  $("#tSentSub").textContent = `Request ${r.id}: ${r.qty} × ${s.name}. An O.C. Tanner awards designer will review it and get back to you, usually within 2 business days. Track it under My requests.`;
+  $("#tForm").classList.add("hidden"); $("#tSent").classList.remove("hidden"); confetti();
+  // Concept demo: O.C. Tanner's response is simulated on a short timer.
+  setTimeout(()=>{ r.status = 1; renderReqs(); }, 4000);
+  setTimeout(()=>{ r.status = 2; r.reply = buildReply(r); renderReqs(); }, 9000);
+});
+$("#tReqs").addEventListener("click", e=>{ const b = e.target.closest("[data-approve]"); if (!b) return; const r = trophyReqs.find(x=>x.id===b.dataset.approve); if (r){ r.status = 3; renderReqs(); } });
+["#tX","#tCancel","#tDone"].forEach(s=>$(s).addEventListener("click", closeT));
+$("#tBg").addEventListener("click", e=>{ if (e.target.id==="tBg") closeT(); });
 
 /* ---------- Init ---------- */
 showView(location.hash.slice(1) || "home");

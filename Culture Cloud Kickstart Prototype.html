@@ -2091,47 +2091,16 @@ $("#v-game").addEventListener("touchend",e=>{
   if (Math.max(Math.abs(dx),Math.abs(dy))<24) return; mvMove(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));
 },{passive:true});
 
-<!-- ===== LEADERSHIP BOARD (inside Gaming tab) ===== -->
-<style>
-.ldb{margin-top:16px}
-.ldb-hero{background:linear-gradient(100deg,#1f2a44,#3f5fc4 55%,#2e7d4f);color:#fff;border-radius:6px;padding:16px 20px;margin-bottom:14px}
-.ldb-hero h2{font-size:18px;margin:0}
-.ldb-hero p{margin:4px 0 0;opacity:.9;font-size:12.5px}
-.ldb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.ldb-tabs .chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
-.ldb-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-.ldb-stat{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.ldb-stat .n{font-size:26px;font-weight:800;color:var(--plum);line-height:1.1;font-variant-numeric:tabular-nums}
-.ldb-stat .l{font-size:12px;color:var(--muted);margin-top:2px}
-.ldb-stat .d{font-size:11px;color:var(--muted);margin-top:6px;font-style:italic}
-.ldb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.ldb-row{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--line);border-radius:6px;padding:10px 14px;background:#fff;transition:box-shadow .15s}
-.ldb-row:hover{box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.ldb-row.p1{border-left-color:#d4a72c;background:linear-gradient(90deg,#fffdf5,#fff)}
-.ldb-row.p2{border-left-color:#a7adb5;background:linear-gradient(90deg,#fbfbfc,#fff)}
-.ldb-row.p3{border-left-color:#b9733d;background:linear-gradient(90deg,#fffaf5,#fff)}
-.ldb-row.me{outline:2px solid var(--plum-soft);outline-offset:1px}
-.ldb-rank{font-weight:800;font-size:18px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
-.ldb-row.p1 .ldb-rank{color:#d4a72c}.ldb-row.p2 .ldb-rank{color:#7a7f86}.ldb-row.p3 .ldb-rank{color:#b9733d}
-.ldb-main{min-width:0}
-.ldb-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ldb-title b{font-size:14.5px}
-.ldb-swatch{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
-.ldb-depts{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
-.ldb-members{display:flex;gap:4px;flex-wrap:wrap}
-.ldb-members .av{width:22px;height:22px;font-size:9px}
-.ldb-bar{height:6px;background:#ececf0;border-radius:99px;overflow:hidden;margin-top:7px}
-.ldb-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
-.ldb-pts{text-align:right;line-height:1.15}
-.ldb-pts b{font-size:19px;font-variant-numeric:tabular-nums}
-.ldb-pts small{display:block;font-size:11px;color:var(--muted);font-weight:600}
-.ldb-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 6px;background:var(--plum-soft);color:var(--plum);text-transform:uppercase}
-.ldb-badge.live{background:var(--good-soft);color:#24603d}
-.ldb-note{background:#fff8e6;border:1px solid #ecd9a6;border-left:4px solid var(--gold);border-radius:4px;padding:10px 12px;font-size:12.5px;color:#4d3d12;margin-top:14px}
-@media(max-width:640px){.ldb-summary{grid-template-columns:1fr}.ldb-row{grid-template-columns:34px 1fr 64px}}
-</style>
+<section class="view" id="v-game">
+  <div class="ptitle">...</div>
+  <div class="card" id="gRoad"></div>
+  <div class="card" id="gMain" style="margin-top:16px"></div>
+  <div class="card" id="gLb" style="margin-top:16px"></div>
 
-<div class="ldb" id="ldb">
+  <!-- 👇 paste the Leadership Board block here 👇 -->
+
+</section>
+  <div class="ldb" id="ldb">
   <div class="ldb-hero">
     <h2>Leadership Board · cross-department teams</h2>
     <p>Mixed teams of 3, each drawing from different departments. Additive scoring, no knockouts — so competition builds cohesion instead of silos.</p>
@@ -2152,9 +2121,53 @@ $("#v-game").addEventListener("touchend",e=>{
   </div>
 </div>
 
+<style>
+.ldb{margin-top:16px;font-family:"Open Sans","Segoe UI",system-ui,sans-serif;color:#1d1d1f}
+.ldb *{box-sizing:border-box}
+.ldb-hero{background:linear-gradient(100deg,#1f2a44,#3f5fc4 55%,#2e7d4f);color:#fff;border-radius:6px;padding:16px 20px;margin-bottom:14px}
+.ldb-hero h2{font-size:18px;margin:0}
+.ldb-hero p{margin:4px 0 0;opacity:.9;font-size:12.5px}
+.ldb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ldb-tabs button{background:#f6e9f0;color:#8c2b5b;border:1px solid #e6c6d7;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.ldb-tabs button[aria-pressed="true"]{background:#8c2b5b;border-color:#8c2b5b;color:#fff}
+.ldb-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.ldb-stat{border:1px solid #dedee3;border-radius:6px;padding:12px 14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ldb-stat .n{font-size:26px;font-weight:800;color:#8c2b5b;line-height:1.1;font-variant-numeric:tabular-nums}
+.ldb-stat .l{font-size:12px;color:#6b6b72;margin-top:2px}
+.ldb-stat .d{font-size:11px;color:#6b6b72;margin-top:6px;font-style:italic}
+.ldb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ldb-row{display:grid;grid-template-columns:44px 1fr 74px;gap:12px;align-items:center;border:1px solid #dedee3;border-left:5px solid #dedee3;border-radius:6px;padding:10px 14px;background:#fff;transition:box-shadow .15s}
+.ldb-row:hover{box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.ldb-row.p1{border-left-color:#d4a72c;background:linear-gradient(90deg,#fffdf5,#fff)}
+.ldb-row.p2{border-left-color:#a7adb5;background:linear-gradient(90deg,#fbfbfc,#fff)}
+.ldb-row.p3{border-left-color:#b9733d;background:linear-gradient(90deg,#fffaf5,#fff)}
+.ldb-row.me{outline:2px solid #f6e9f0;outline-offset:1px}
+.ldb-rank{font-weight:800;font-size:18px;text-align:center;color:#6b6b72;font-variant-numeric:tabular-nums}
+.ldb-row.p1 .ldb-rank{color:#d4a72c}.ldb-row.p2 .ldb-rank{color:#7a7f86}.ldb-row.p3 .ldb-rank{color:#b9733d}
+.ldb-main{min-width:0}
+.ldb-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ldb-title b{font-size:14.5px}
+.ldb-swatch{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.ldb-depts{font-size:11.5px;color:#6b6b72;margin:2px 0 6px}
+.ldb-members{display:flex;gap:4px;flex-wrap:wrap}
+.ldb-members .av{width:22px;height:22px;font-size:9px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.ldb-bar{height:6px;background:#ececf0;border-radius:99px;overflow:hidden;margin-top:7px}
+.ldb-bar i{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+.ldb-pts{text-align:right;line-height:1.15}
+.ldb-pts b{font-size:19px;font-variant-numeric:tabular-nums}
+.ldb-pts small{display:block;font-size:11px;color:#6b6b72;font-weight:600}
+.ldb-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:3px;padding:1px 6px;background:#f6e9f0;color:#8c2b5b;text-transform:uppercase}
+.ldb-badge.live{background:#d9efe0;color:#24603d}
+.ldb-note{background:#fff8e6;border:1px solid #ecd9a6;border-left:4px solid #c4952a;border-radius:4px;padding:10px 12px;font-size:12.5px;color:#4d3d12;margin-top:14px}
+@media(max-width:640px){.ldb-summary{grid-template-columns:1fr}.ldb-row{grid-template-columns:34px 1fr 64px}}
+</style>
+
 <script>
 (function(){
-  var $ = function(s){ return document.querySelector(s); };
+  "use strict";
+  var root = document.getElementById("ldb");
+  if (!root) return;
+  function $(sel){ return root.querySelector(sel); }
 
   var DEPTS = {
     ops:{label:"Operations",color:"#3f5fc4"},
@@ -2180,14 +2193,11 @@ $("#v-game").addEventListener("touchend",e=>{
       {n:"Zoe Park",d:"people",i:"ZP"},{n:"Ben Ortiz",d:"ops",i:"BO"},{n:"Ivy Chen",d:"tech",i:"IC"}]}
   ];
 
-  // Additive scores per timeframe (illustrative)
   var SCORES = {
     week:  {Crimson:71, Evergreen:84, Cobalt:77, Amber:66, Violet:58, Teal:52},
     month: {Crimson:268, Evergreen:301, Cobalt:289, Amber:244, Violet:221, Teal:198},
     season:{Crimson:812, Evergreen:905, Cobalt:877, Amber:741, Violet:662, Teal:604}
   };
-
-  var state = { period:"week", myTeam:"Crimson" };
 
   var PERIODS = [
     {id:"week",label:"This week"},
@@ -2195,9 +2205,11 @@ $("#v-game").addEventListener("touchend",e=>{
     {id:"season",label:"Season to date"}
   ];
 
+  var state = { period:"week", myTeam:"Crimson" };
+
   function renderTabs(){
     $("#ldbTabs").innerHTML = PERIODS.map(function(p){
-      return '<button type="button" class="chip" data-period="'+p.id+'" aria-pressed="'+(state.period===p.id)+'">'+p.label+'</button>';
+      return '<button type="button" data-period="'+p.id+'" aria-pressed="'+(state.period===p.id)+'">'+p.label+'</button>';
     }).join("");
     $("#ldbTabs").querySelectorAll("[data-period]").forEach(function(b){
       b.addEventListener("click", function(){ state.period = b.dataset.period; renderAll(); });
@@ -2205,7 +2217,7 @@ $("#v-game").addEventListener("touchend",e=>{
   }
 
   function sortedTeams(){
-    var s = SCORES[state.period];
+    var s = SCORES[state.period] || {};
     return TEAMS.map(function(t){ return {t:t, pts:s[t.name]||0}; })
                 .sort(function(a,b){ return b.pts-a.pts; });
   }
@@ -2254,7 +2266,6 @@ $("#v-game").addEventListener("touchend",e=>{
   renderAll();
 })();
 </script>
-<!-- ===== END LEADERSHIP BOARD ===== -->
 
 /* ---------- Anniversaries ---------- */
 const ANNIV=[

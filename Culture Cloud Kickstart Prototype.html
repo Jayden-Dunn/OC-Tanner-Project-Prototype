@@ -368,7 +368,26 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 .gbig{font-size:40px;font-weight:800;line-height:1;color:var(--plum)}
 .gline{font-size:13px;margin:4px 0}
 .gfb{min-height:20px;font-weight:700;margin-top:10px;font-size:13px;text-align:center}
-.wrap{max-width:420px;margin:0 auto}
+  .lbtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.lbtabs .chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.lbbanner{border-radius:4px;padding:10px 14px;margin-bottom:12px;font-weight:600;font-size:13px;background:var(--warn-soft);color:#7a4a08}
+.lbbanner.top3{background:var(--good-soft);color:#24603d}
+.lbl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.lbr{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:4px;padding:8px 12px;background:#fff}
+.lbr.me{background:var(--plum-soft);border-color:#e6c6d7;border-left-color:var(--plum)}
+.lbr.p1{border-left-color:#d4a72c}.lbr.p2{border-left-color:#a7adb5}.lbr.p3{border-left-color:#b9733d}
+.lbrank{font-weight:800;font-size:15px;text-align:center}
+.lbwho{display:flex;align-items:center;gap:10px;min-width:0}
+.lbwho>div{min-width:0}
+.lbwho b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbsub{font-size:12px;color:var(--muted)}
+.lbpts{font-weight:800;font-size:16px;text-align:right;line-height:1.2}
+.lbpts small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.lbbar{height:5px;background:#eeeef1;border-radius:99px;margin-top:5px;overflow:hidden}
+.lbbar i{display:block;height:100%;background:var(--plum);border-radius:99px}
+.lbico{width:32px;height:32px;border-radius:50%;background:var(--plum-soft);display:inline-grid;place-items:center;font-size:16px;flex:none}
+.lbgap{text-align:center;color:var(--muted);font-size:12px;line-height:1}
+.wrap{max-width:420px;margin:0 auto} 
 .wrow{display:flex;gap:5px;margin:5px 0;justify-content:center}
 .wrow i{width:54px;height:54px;display:grid;place-items:center;border:2px solid #d3d6da;font-style:normal;font-weight:800;font-size:26px;border-radius:0;color:#1a1a1b}
 .wrow .f{border-color:#878a8c}
@@ -858,6 +877,7 @@ details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:poin
   <div class="ptitle"><div><h1>Gaming</h1><p>Finish one mini game a day to move along the roadmap. Win a game to earn its points; harder games pay more.</p></div></div>
   <div class="card" id="gRoad"></div>
   <div class="card" id="gMain" style="margin-top:16px"></div>
+  <div class="card" id="gLb" style="margin-top:16px"></div>
 </section>
 
 <!-- ================= ANNIVERSARIES ================= -->
@@ -2090,7 +2110,78 @@ $("#v-game").addEventListener("touchend",e=>{
   if(!e.target.closest("#mg")) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if (Math.max(Math.abs(dx),Math.abs(dy))<24) return; mvMove(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));
 },{passive:true});
-
+/* ---------- Leaderboard (teams + company) ---------- */
+const LB_TEAMS=[{id:"baristas",name:"Baristas",icon:"☕"},{id:"marketing",name:"Marketing",icon:"📣"},{id:"accounting",name:"Accounting",icon:"🧾"},{id:"managers",name:"Managers",icon:"🧭"},{id:"it",name:"IT",icon:"💻"}];
+/* n=name, t=team, b=sample points this month, c=avatar color. Maya's total = her base + live game points. */
+const LB_PEOPLE=[
+ {n:"Maya Torres",t:"baristas",b:19,c:"#c4952a",me:1},{n:"Priya Shah",t:"baristas",b:28,c:"#3f5fc4"},{n:"Lena Brooks",t:"baristas",b:24,c:"#9a5bc0"},{n:"Dev Patel",t:"baristas",b:20,c:"#c0563a"},{n:"Sam Okafor",t:"baristas",b:15,c:"#2e7d4f"},{n:"Marco Ruiz",t:"baristas",b:11,c:"#3a8f9a"},
+ {n:"Nora Illing",t:"marketing",b:31,c:"#8c2b5b"},{n:"Theo Park",t:"marketing",b:25,c:"#5b7fc0"},{n:"Imani Cole",t:"marketing",b:22,c:"#c07a3a"},{n:"Cal Ostrow",t:"marketing",b:14,c:"#6f8f3a"},
+ {n:"Rosa Medina",t:"accounting",b:21,c:"#b23a6a"},{n:"Greg Hanlon",t:"accounting",b:18,c:"#3a6fa0"},{n:"Wen Zhao",t:"accounting",b:15,c:"#7a5bc0"},{n:"Hal Brandt",t:"accounting",b:12,c:"#a0703a"},
+ {n:"Kim Alvarez",t:"managers",b:29,c:"#2e7d7d"},{n:"Ana Lim",t:"managers",b:27,c:"#a8620c"},{n:"Jordan Lee",t:"managers",b:24,c:"#3f5fc4"},{n:"Raj Menon",t:"managers",b:19,c:"#8a3ac0"},
+ {n:"Zed Carter",t:"it",b:34,c:"#c0393a"},{n:"Mina Sato",t:"it",b:30,c:"#3a8f5a"},{n:"Omar Haddad",t:"it",b:20,c:"#5a5ac0"},{n:"Ellis Wray",t:"it",b:16,c:"#9a8a2e"}
+];
+const lbTeam=id=>LB_TEAMS.find(x=>x.id===id);
+let lbScope="company"; const lbCel={};
+const lbRankOf=(list,item,k)=>1+list.filter(x=>x[k]>item[k]).length;
+function lbCalc(){
+  const ppl=LB_PEOPLE.map(p=>({...p,pts:p.b+(p.me?gamePts:0)})).sort((a,b)=>b.pts-a.pts||a.n.localeCompare(b.n));
+  ppl.forEach(p=>p.rank=lbRankOf(ppl,p,"pts"));
+  const teams=LB_TEAMS.map(t=>{
+    const m=ppl.filter(p=>p.t===t.id), tot=m.reduce((a,p)=>a+p.pts,0);
+    return {...t,m,tot,avg:Math.round(tot/m.length*10)/10,top:m[0],mine:m.some(p=>p.me)};
+  }).sort((a,b)=>b.avg-a.avg||a.name.localeCompare(b.name));
+  teams.forEach(t=>t.rank=lbRankOf(teams,t,"avg"));
+  const me=ppl.find(p=>p.me), myTeam=teams.find(t=>t.mine);
+  const inTeam=myTeam.m.map(p=>({...p,r:lbRankOf(myTeam.m,p,"pts")})).find(p=>p.me).r;
+  return {ppl,teams,me,myTeam,ranks:{company:me.rank,teams:myTeam.rank,[myTeam.id]:inTeam}};
+}
+/* Fires confetti once each time Maya lands in a top 3 she has not already celebrated. */
+function lbCheck(d){
+  let fire=false;
+  Object.entries(d.ranks).forEach(([sc,r])=>{
+    if (r<=3){ if (lbCel[sc]!==r){ lbCel[sc]=r; fire=true; } } else lbCel[sc]=null;
+  });
+  if (fire) confettiBlow();
+}
+const lbMedal=r=>r===1?"🥇":r===2?"🥈":r===3?"🥉":"#"+r;
+const lbCls=r=>r<=3?" p"+r:"";
+function renderLb(){
+  const box=$("#gLb");
+  if (gView==="play"){ box.classList.add("hidden"); return; }
+  box.classList.remove("hidden");
+  const d=lbCalc(); lbCheck(d);
+  const tabs=[["company","🏢 Entire company"],["teams","🏆 Team standings"],...LB_TEAMS.map(t=>[t.id,t.icon+" "+t.name])];
+  let banner="", rows="", title="", sub="";
+  if (lbScope==="company"){
+    const r=d.ranks.company, third=d.ppl[2].pts, need=third-d.me.pts;
+    title="Company leaderboard"; sub=`All ${d.ppl.length} people at Ridgeline, ranked by game points this month.`;
+    banner = r<=3 ? `🎉 You're #${r} in the whole company. Keep playing to hold your spot!`
+      : `You're #${r} of ${d.ppl.length}. ${need} more ${need===1?"point":"points"} gets you into the top 3.`;
+    const max=d.ppl[0].pts||1, shown=d.ppl.slice(0,10), meIn=shown.includes(d.me);
+    const row=p=>`<li class="lbr${lbCls(p.rank)}${p.me?" me":""}"><div class="lbrank">${lbMedal(p.rank)}</div><div class="lbwho"><span class="av" style="background:${p.c}">${initials(p.n)}</span><div><b>${p.n}${p.me?" (you)":""}</b><span class="lbsub">${lbTeam(p.t).icon} ${lbTeam(p.t).name}</span><div class="lbbar"><i style="width:${p.pts/max*100}%"></i></div></div></div><div class="lbpts">${p.pts}<small>pts</small></div></li>`;
+    rows=shown.map(row).join("")+(meIn?"":`<li class="lbgap" aria-hidden="true">⋯</li>`+row(d.me));
+  } else if (lbScope==="teams"){
+    const r=d.myTeam.rank;
+    title="Team standings"; sub="Teams are ranked by average points per member, so smaller teams compete fairly.";
+    banner = r<=3 ? `🎉 ${d.myTeam.name} is #${r} of ${d.teams.length} teams. Every game you win lifts the team average.`
+      : `${d.myTeam.name} is #${r} of ${d.teams.length} teams. Every game you win lifts the team average.`;
+    const max=d.teams[0].avg||1;
+    rows=d.teams.map(t=>`<li class="lbr${lbCls(t.rank)}${t.mine?" me":""}"><div class="lbrank">${lbMedal(t.rank)}</div><div class="lbwho"><span class="lbico">${t.icon}</span><div><b>${t.name}${t.mine?" (your team)":""}</b><span class="lbsub">${t.m.length} members · Top player: ${t.top.n.split(" ")[0]} (${t.top.pts})</span><div class="lbbar"><i style="width:${t.avg/max*100}%"></i></div></div></div><div class="lbpts">${t.avg}<small>avg · ${t.tot} total</small></div></li>`).join("");
+  } else {
+    const t=d.teams.find(x=>x.id===lbScope), mine=t.mine, m=t.m.map(p=>({...p,r:lbRankOf(t.m,p,"pts")}));
+    title=`${t.icon} ${t.name} leaderboard`; sub=`Members of ${t.name}, ranked by game points this month. Team rank: #${t.rank} of ${d.teams.length}.`;
+    if (mine){ const r=d.ranks[t.id]; banner = r<=3 ? `🎉 You're #${r} on your team. Nice work!` : `You're #${r} of ${m.length} on your team.`; }
+    const max=m[0].pts||1;
+    rows=m.map(p=>`<li class="lbr${lbCls(p.r)}${p.me?" me":""}"><div class="lbrank">${lbMedal(p.r)}</div><div class="lbwho"><span class="av" style="background:${p.c}">${initials(p.n)}</span><div><b>${p.n}${p.me?" (you)":""}</b><div class="lbbar"><i style="width:${p.pts/max*100}%"></i></div></div></div><div class="lbpts">${p.pts}<small>pts</small></div></li>`).join("");
+  }
+  const top3=banner.startsWith("🎉");
+  box.innerHTML=`<h3>Leaderboard</h3><p class="sub">Compete with your team and the whole company. Scores for everyone else are sample data in this prototype.</p>
+    <div class="lbtabs" role="group" aria-label="Choose a leaderboard">${tabs.map(([id,l])=>`<button class="chip" data-lb="${id}" aria-pressed="${lbScope===id}">${l}</button>`).join("")}</div>
+    <h4 style="font-size:15px;margin:4px 0 2px">${title}</h4><p class="sub" style="margin-bottom:10px">${sub}</p>
+    ${banner?`<div class="lbbanner${top3?" top3":""}" role="status">${banner}</div>`:""}
+    <ol class="lbl">${rows}</ol>`;
+}
+$("#gLb").addEventListener("click",e=>{ const b=e.target.closest("[data-lb]"); if(!b) return; lbScope=b.dataset.lb; renderLb(); });
 /* ---------- Anniversaries ---------- */
 const ANNIV=[
  {label:"3 months",big:"3",unit:"months",pts:5,phys:false},

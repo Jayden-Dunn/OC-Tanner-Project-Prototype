@@ -2085,7 +2085,7 @@ function renderArena(){
   $("#gMain").innerHTML=m;
 }
 function renderGame(){
-  $("#hdrPts").textContent=fmt(POINTS+gamePts+annPts); renderRoad(); renderArena();
+  $("#hdrPts").textContent=fmt(POINTS+gamePts+annPts); renderRoad(); renderArena(); renderLb();
   if (gView==="play" && cur && cur.d.kind==="dive") diveTimer();
 }
 $("#v-game").addEventListener("click",e=>{

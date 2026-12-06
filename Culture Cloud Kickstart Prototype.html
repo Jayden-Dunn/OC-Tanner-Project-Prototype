@@ -322,6 +322,27 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 .abanner{background:linear-gradient(100deg,#2a1020,#5c1f3f 60%,#8c2b5b);color:#fff;border-radius:4px;padding:16px 20px;margin-bottom:14px}
 .abanner h2{font-size:20px}
 .abanner p{margin:2px 0 0;opacity:.9;font-size:13px}
+.wb-filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.wb-filters .chip[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.wb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.wcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.wcard h3{font-size:15px;line-height:1.35}
+.wcard p{margin:0;font-size:13px;color:#4a4a52;flex:1}
+.wcard .meta{font-size:11.5px;color:var(--muted)}
+.wcard .foot{display:flex;align-items:center;gap:8px;margin-top:2px}
+.wcard .foot .save{margin-left:auto;background:#f3f3f5;border:1px solid var(--line);border-radius:99px;font-size:12px;padding:2px 10px}
+.wcard .foot .save[aria-pressed="true"]{background:var(--plum-soft);border-color:#e3c3d4;color:var(--plum);font-weight:700}
+.wcard .foot a{font-weight:700;font-size:13px;text-decoration:none}
+.wcard .foot a:hover{text-decoration:underline}
+.wcard.c-stress{border-top-color:#2e7d4f}
+.wcard.c-uplift{border-top-color:#c4952a}
+.wcard.c-balance{border-top-color:#3f5fc4}
+.wcard.c-fun{border-top-color:#8c2b5b}
+.pill.c-stress{background:var(--good-soft);color:#24603d}
+.pill.c-uplift{background:var(--warn-soft);color:#7a4a08}
+.pill.c-balance{background:#e3e9fa;color:#2f4a9c}
+.pill.c-fun{background:var(--plum-soft);color:var(--plum)}
+.wb-count{font-size:12px;color:var(--muted);margin:-6px 0 12px}
 </style>
 </head>
 <body>
@@ -625,6 +646,15 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
   <div class="agrid" id="aGrid"></div>
 </section>
 
+<!-- ================= WELLBEING ================= -->
+<section class="view" id="v-wellbeing">
+  <div class="ptitle"><div><h1>Wellbeing</h1><p>A reading list to help you recharge: stress relief, work-life balance, uplifting news, and a few fun reads.</p></div></div>
+  <div class="wb-filters" id="wbFilters" role="group" aria-label="Filter articles by topic"></div>
+  <div class="wb-count" id="wbCount" aria-live="polite"></div>
+  <div class="wb-grid" id="wbGrid"></div>
+  <div class="note" style="margin-top:14px"><b>Talking point:</b> The Wellbeing tab is a curated reading list so people have a reason to come back to Culture Cloud even when they have nothing to send. Links open the publisher's own site in a new tab. In a real version, HR admins would pick the sources and topics, the same way they configure an Initiative.</div>
+</section>
+
 <section class="view" id="v-stub"><div class="stub"><h2 style="color:var(--ink);font-size:18px">Existing Culture Cloud page</h2><p>This page isn't part of the concept. Try <a href="#home">Home</a>, <a href="#ask">Ask</a>, <a href="#team">My Team</a> or <a href="#initiatives">Initiatives</a>.</p></div></section>
 
 </main>
@@ -736,7 +766,7 @@ const fmt = n => n.toLocaleString("en-US");
 const pct = () => pinClaimed ? 100 : Math.round(Math.min(mayaSent,GOAL)/GOAL*100);
 const openSpots = () => ["dev","priya","sam","lena"].filter(id=>!sentTo.has(id));
 
-/* ---------- Live AI drafting (Claude via sample capability, template fallback) ---------- */
+/* ---------- Live AI drafting ---------- */
 let sample = null;
 try { if (window.claude && claude.use) claude.use("sample").then(s=>{ sample = s; }).catch(()=>{}); } catch(e){}
 function fallbackDraft(to, why, from){
@@ -773,6 +803,63 @@ Reply with only JSON: {"message":"...","value":"..."}`;
   }
 }
 
+/* ---------- Wellbeing ---------- */
+const WB_CATS = [
+  {id:"all", label:"All"},
+  {id:"stress", label:"Stress relief"},
+  {id:"uplift", label:"Uplifting"},
+  {id:"balance", label:"Work-life balance"},
+  {id:"fun", label:"Fun & engaging"}
+];
+const WB_ARTICLES = [
+  {cat:"stress", title:"5 Quick Ways to Relieve Stress During Your Day", src:"Duke Today", date:"Apr 2026", url:"https://today.duke.edu/2026/04/5-quick-ways-relieve-stress-during-your-day",
+    sum:"Duke experts share fast ways to settle a racing heart and tense muscles, led by simple breathing techniques you can do anywhere."},
+  {cat:"stress", title:"Quick Stress Relief", src:"HelpGuide", date:"Updated Oct 30, 2026", url:"https://www.helpguide.org/mental-health/stress/quick-stress-relief",
+    sum:"Use your senses (sight, sound, smell, taste, touch) to calm down on the spot. Includes how to pick a technique that fits the way you react under pressure."},
+  {cat:"stress", title:"8 Quick Things You Can Do To De-Stress", src:"HealthHub", date:"Reviewed Apr 21, 2026", url:"https://www.healthhub.sg/live-healthy/8-quick-things-you-can-do-to-de-stress-right-now",
+    sum:"Easy resets for a busy workday: a quick stretch, chair yoga, a few mindful breaths, and bringing a little nature into your space."},
+  {cat:"uplift", title:"What went right this week: the good news that matters", src:"Positive News", date:"Dec 4, 2026", url:"https://www.positive.news/environment/conservation/good-news-stories-from-week-49-of-2026/",
+    sum:"A weekly roundup of things going well in the world, from public health wins to cleaner transport to a bird's comeback."},
+  {cat:"uplift", title:"The world's largest wildlife crossing is now open, and more good news", src:"Good Good Good", date:"Dec 5, 2026", url:"https://www.goodgoodgood.co/articles/good-news-this-week-december-5-2026",
+    sum:"This week's collection of good news worth celebrating, headlined by a new wildlife crossing over a highway."},
+  {cat:"uplift", title:"Good News This Week: November 21, 2026", src:"Good Good Good", date:"Nov 21, 2026", url:"https://www.goodgoodgood.co/articles/good-news-this-week-november-21-2026",
+    sum:"Another weekly round-up of positive stories, a quick read for a short break."},
+  {cat:"balance", title:"Living to Work or Working to Live", src:"Georgia Magazine (UGA)", date:"May 28, 2026", url:"https://news.uga.edu/georgia-magazine-articles/living-to-work-or-working-to-live/",
+    sum:"University of Georgia researchers explain why balance matters for employees and workplaces, and share practical advice on setting boundaries."},
+  {cat:"balance", title:"How to Balance Work and Life: Practical Tips", src:"ManpowerGroup", date:"2026", url:"https://www.manpower.com/insights/blogs/how-to-balance-work-and-life",
+    sum:"Defines what balance really means and offers realistic tips, including research on policies that help people switch off after work."},
+  {cat:"balance", title:"10 Work-Life Balance Tips: Your Complete Guide for 2026", src:"Upwork", date:"2026", url:"https://www.upwork.com/resources/work-life-balance-tips",
+    sum:"Ten ideas for finding a better equilibrium, from setting priorities to protecting time for the people and hobbies you care about."},
+  {cat:"fun", title:"Work hard, play hard, at the same time", src:"Axios", date:"Jan 18, 2026", url:"https://axios.com/2026/01/18/play-modes-at-work",
+    sum:"Introduces six play-at-work styles, such as the curious quester who treats setbacks as data, and ways to bring each into your day."},
+  {cat:"fun", title:"How to Have Fun at Work", src:"Science of People", date:"", url:"https://www.scienceofpeople.com/how-to-have-fun-at-work/",
+    sum:"Why a little play boosts creativity and connection, plus ideas you can try right away, like putting on music."},
+  {cat:"fun", title:"Playfulness at work and in leisure", src:"IESE Insight", date:"", url:"https://www.iese.edu/insight/articles/playfulness-work-leisure-design/",
+    sum:"Makes the case that play isn't the opposite of work, and looks at how playful people bring lightness, creativity and joy to their teams."}
+];
+let wbFilter = "all";
+const wbSaved = new Set();
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function renderWellbeing(){
+  $("#wbFilters").innerHTML = WB_CATS.map(c=>`<button type="button" class="chip" data-wbcat="${c.id}" aria-pressed="${wbFilter===c.id}">${c.label}</button>`).join("");
+  const list = WB_ARTICLES.map((a,i)=>({a,i})).filter(x=>wbFilter==="all" || x.a.cat===wbFilter);
+  const label = id => WB_CATS.find(c=>c.id===id).label;
+  $("#wbCount").textContent = `${list.length} article${list.length===1?"":"s"}` + (wbSaved.size ? ` · ${wbSaved.size} saved` : "");
+  $("#wbGrid").innerHTML = list.map(({a,i})=>`<article class="wcard c-${a.cat}">
+    <div><span class="pill c-${a.cat}">${label(a.cat)}</span></div>
+    <h3>${esc(a.title)}</h3>
+    <div class="meta">${esc(a.src)}${a.date ? " · "+esc(a.date) : ""}</div>
+    <p>${esc(a.sum)}</p>
+    <div class="foot"><a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Read article ↗</a><button type="button" class="save" data-wbsave="${i}" aria-pressed="${wbSaved.has(i)}">${wbSaved.has(i)?"★ Saved":"☆ Save"}</button></div>
+  </article>`).join("");
+}
+$("#v-wellbeing").addEventListener("click", e=>{
+  const f = e.target.closest("[data-wbcat]");
+  if (f){ wbFilter = f.dataset.wbcat; renderWellbeing(); return; }
+  const s = e.target.closest("[data-wbsave]");
+  if (s){ const i=+s.dataset.wbsave; wbSaved.has(i) ? wbSaved.delete(i) : wbSaved.add(i); renderWellbeing(); }
+});
+
 /* ---------- Routing ---------- */
 const personaFor = {
   home:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
@@ -781,20 +868,22 @@ const personaFor = {
   initiatives:["Alex Kim (They/Them)","AK","#555","Viewing as Alex Kim (HR program admin)","2,750"],
   impact:["Alex Kim (They/Them)","AK","#555","Viewing as Alex Kim (HR program admin)","2,750"],
   game:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
-  anniversaries:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)]
+  anniversaries:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)],
+  wellbeing:["Maya Torres (She/Her)","MT","#c4952a","Viewing as Maya Torres (new hire)", fmt(POINTS)]
 };
 function showView(v){
-  const known = ["home","ask","team","initiatives","impact","game","anniversaries"];
-  const target = known.includes(v) ? v : (v==="wellbeing" ? "stub" : "home");
+  const known = ["home","ask","team","initiatives","impact","game","anniversaries","wellbeing"];
+  const target = known.includes(v) ? v : "home";
   document.querySelectorAll(".view").forEach(el=>el.classList.toggle("on", el.id==="v-"+target));
   document.querySelectorAll(".navbar nav a").forEach(a=>a.setAttribute("aria-current", a.dataset.v===(known.includes(v)?v:(target==="stub"?v:"home")) ? "page" : "false"));
   const p = personaFor[target] || personaFor.home;
   $("#hdrName").textContent = p[0]; $("#hdrAv").textContent = p[1]; $("#hdrAv").style.background = p[2];
   $("#viewingAs").textContent = p[3]; $("#hdrPts").textContent = p[4];
-  if (["home","ask","game","anniversaries"].includes(target)) $("#hdrPts").textContent = fmt(POINTS+gamePts+annPts);
+  if (["home","ask","game","anniversaries","wellbeing"].includes(target)) $("#hdrPts").textContent = fmt(POINTS+gamePts+annPts);
   if (target!=="game") gStop();
   if (target==="game") renderGame();
   if (target==="anniversaries") renderAnniv();
+  if (target==="wellbeing") renderWellbeing();
   if (target==="team") renderTeam();
   if (target==="ask") { renderCtx(); if (!$("#thread").children.length) greet(); }
   window.scrollTo(0,0);
@@ -905,7 +994,7 @@ function confetti(){
   setTimeout(()=>box.innerHTML="", 2300);
 }
 
-/* ---------- Ask assistant (scripted answers built from live account data) ---------- */
+/* ---------- Ask assistant ---------- */
 const presets = [
   ["close","How close am I to my next reward?"],
   ["points","How do recognition points work?"],

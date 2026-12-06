@@ -2090,6 +2090,199 @@ $("#v-game").addEventListener("touchend",e=>{
   if(!e.target.closest("#mg")) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if (Math.max(Math.abs(dx),Math.abs(dy))<24) return; mvMove(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));
 },{passive:true});
+  <!-- ===== LEADERSHIP CUP (inside Gaming tab) ===== -->
+<style>
+.lcup{margin-top:16px}
+.lcup-hero{background:linear-gradient(100deg,#1f2a44,#3f5fc4 55%,#2e7d4f);color:#fff;border-radius:6px;padding:16px 20px;margin-bottom:14px}
+.lcup-hero h2{font-size:18px;margin:0}
+.lcup-hero p{margin:4px 0 0;opacity:.9;font-size:12.5px}
+.lcup-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.lcup-team{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:box-shadow .2s}
+.lcup-team.pick{border-color:var(--plum);box-shadow:0 0 0 2px var(--plum-soft)}
+.lcup-team h4{margin:0 0 2px;font-size:14px;display:flex;align-items:center;gap:8px}
+.lcup-team .depts{font-size:11.5px;color:var(--muted);margin:0 0 8px}
+.lcup-team ul{list-style:none;margin:0;padding:0;font-size:12.5px;display:flex;flex-direction:column;gap:5px}
+.lcup-team li{display:flex;align-items:center;gap:8px}
+.lcup-team li .av{width:24px;height:24px;font-size:10px}
+.lcup-swatch{width:14px;height:14px;border-radius:3px;display:inline-block;flex:none}
+.lcup-play{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fff;margin-top:14px}
+.lcup-q{font-size:16px;font-weight:700;margin:0 0 4px}
+.lcup-hint{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+.lcup-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lcup-opts button{background:#fff;border:1px solid #c9c9d0;border-radius:4px;padding:11px 14px;font-size:13.5px;text-align:left;color:var(--ink);font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.lcup-opts button:hover{border-color:var(--plum)}
+.lcup-opts button.correct{border-color:var(--good);background:var(--good-soft);font-weight:700}
+.lcup-opts button.wrong{border-color:var(--bad);background:#f8e1dc}
+.lcup-opts button:disabled{cursor:default;opacity:.85}
+.lcup-fb{min-height:20px;font-weight:700;margin-top:10px;font-size:13px}
+.lcup-fb.good{color:var(--good)}
+.lcup-fb.bad{color:var(--bad)}
+.lcup-bar{height:9px;background:#ececf0;border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.lcup-bar i{display:block;height:100%;background:var(--plum);transition:width .4s ease}
+.lcup-score{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.lcup-score b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lcup-stand{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.lcup-stand .row2{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:12.5px}
+.lcup-stand .trk{height:18px;background:#ececf0;border-radius:3px;overflow:hidden}
+.lcup-stand .trk i{display:block;height:100%;transition:width .6s ease}
+.lcup-stand .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lcup-note{background:#fff8e6;border:1px solid #ecd9a6;border-left:4px solid var(--gold);border-radius:4px;padding:10px 12px;font-size:12.5px;color:#4d3d12;margin-top:14px}
+@media(max-width:640px){.lcup-opts{grid-template-columns:1fr}}
+</style>
+
+<div class="lcup" id="lcup">
+  <div class="lcup-hero">
+    <h2>Leadership Cup · mixed-department teams</h2>
+    <p>Answer as a team. Every team mixes 3 departments, and points come from cross-department questions — not department-vs-department matchups.</p>
+  </div>
+
+  <div class="lcup-teams" id="lcupTeams"></div>
+
+  <div class="lcup-play" id="lcupPlay">
+    <p class="lcup-q" id="lcupQ">Pick a team above to play.</p>
+    <p class="lcup-hint" id="lcupHint">Each round is one question. Correct answers add points to your team's total.</p>
+    <div class="lcup-opts" id="lcupOpts"></div>
+    <div class="lcup-fb" id="lcupFb" aria-live="polite"></div>
+    <div class="lcup-bar"><i id="lcupBar" style="width:0%"></i></div>
+    <div class="lcup-score"><span>Round</span><b id="lcupRound">0 / 5</b></div>
+  </div>
+
+  <div class="lcup-play">
+    <h3 style="font-size:14px;margin:0 0 8px">Live standings</h3>
+    <div class="lcup-stand" id="lcupStand"></div>
+  </div>
+
+  <div class="lcup-note">
+    <b>Why mixed teams:</b> Evidence shows inter-group competition raises cohesion <em>within</em> a team, and mixed-department teams break silos (OCC softball, club field day). Direct department-vs-department matchups risk reinforcing the silos we're trying to remove.
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(s){ return document.querySelector(s); };
+  var DEPTS = {
+    ops:{label:"Operations",color:"#3f5fc4"},
+    sales:{label:"Sales",color:"#2e7d4f"},
+    finance:{label:"Finance",color:"#c4952a"},
+    people:{label:"People/HR",color:"#8c2b5b"},
+    tech:{label:"Technology",color:"#9a5bc0"},
+    support:{label:"Support",color:"#3a8f9a"}
+  };
+  var TEAMS = [
+    {name:"Crimson",color:"#b23a3a",members:[
+      {n:"Maya Torres",d:"ops",i:"MT"},{n:"Dev Patel",d:"sales",i:"DP"},{n:"Ana Lim",d:"finance",i:"AL"}]},
+    {name:"Evergreen",color:"#2e7d4f",members:[
+      {n:"Jordan Lee",d:"ops",i:"JL"},{n:"Priya Shah",d:"people",i:"PS"},{n:"Marco Ruiz",d:"tech",i:"MR"}]},
+    {name:"Cobalt",color:"#3f5fc4",members:[
+      {n:"Sam Okafor",d:"support",i:"SO"},{n:"Lena Brooks",d:"sales",i:"LB"},{n:"Alex Kim",d:"people",i:"AK"}]},
+    {name:"Amber",color:"#c4952a",members:[
+      {n:"Rosa Diaz",d:"finance",i:"RD"},{n:"Tom Becker",d:"tech",i:"TB"},{n:"Nina Cole",d:"ops",i:"NC"}]},
+    {name:"Violet",color:"#9a5bc0",members:[
+      {n:"Omar Haddad",d:"support",i:"OH"},{n:"Grace Wu",d:"finance",i:"GW"},{n:"Leo Marsh",d:"sales",i:"LM"}]},
+    {name:"Teal",color:"#3a8f9a",members:[
+      {n:"Zoe Park",d:"people",i:"ZP"},{n:"Ben Ortiz",d:"ops",i:"BO"},{n:"Ivy Chen",d:"tech",i:"IC"}]}
+  ];
+
+  // Questions are deliberately cross-department "common ground" (not department trivia)
+  var QUESTIONS = [
+    {q:"Which department does Maya work in?",opts:["Operations","Sales","Finance","Support"],a:0},
+    {q:"A shift swap between Barista (Ops) and a Sales lead needs approval from…",opts:["Finance","Both managers","People/HR only","No one"],a:1},
+    {q:"Which team member is from Technology?",opts:["Dev Patel","Priya Shah","Marco Ruiz","Ana Lim"],a:2},
+    {q:"Ridgeline's recognition points are funded by…",opts:["Employees","The company","Customers","A charity"],a:1},
+    {q:"Who has NOT been recognized in 30+ days?",opts:["Priya","Sam","Lena","Ana"],a:1}
+  ];
+
+  var state = {pick:null,round:0,score:0};
+  var SCORES = {};
+  TEAMS.forEach(function(t){ SCORES[t.name] = 0; });
+
+  function renderTeams(){
+    $("#lcupTeams").innerHTML = TEAMS.map(function(t){
+      var depts = t.members.map(function(m){ return DEPTS[m.d].label; }).join(" · ");
+      var lis = t.members.map(function(m){
+        return '<li><span class="av" style="background:'+DEPTS[m.d].color+'">'+m.i+'</span>'+
+               '<span>'+m.n+' <span style="color:var(--muted);font-size:11px">('+DEPTS[m.d].label+')</span></span></li>';
+      }).join("");
+      return '<div class="lcup-team'+(state.pick===t.name?' pick':'')+'" data-team="'+t.name+'">'+
+             '<h4><span class="lcup-swatch" style="background:'+t.color+'"></span>Team '+t.name+'</h4>'+
+             '<p class="depts">'+depts+'</p><ul>'+lis+'</ul></div>';
+    }).join("");
+    $("#lcupTeams").querySelectorAll("[data-team]").forEach(function(el){
+      el.addEventListener("click", function(){ startTeam(el.dataset.team); });
+    });
+  }
+
+  function startTeam(name){
+    state.pick = name; state.round = 0; state.score = 0;
+    renderTeams(); renderRound(); renderStand();
+  }
+
+  function renderRound(){
+    if (!state.pick){
+      $("#lcupQ").textContent = "Pick a team above to play.";
+      $("#lcupHint").textContent = "Each round is one question. Correct answers add points to your team's total.";
+      $("#lcupOpts").innerHTML = ""; $("#lcupFb").textContent = "";
+      $("#lcupBar").style.width = "0%"; $("#lcupRound").textContent = "0 / "+QUESTIONS.length;
+      return;
+    }
+    if (state.round >= QUESTIONS.length){
+      $("#lcupQ").textContent = "Round complete! Team "+state.pick+" scored "+state.score+"/"+QUESTIONS.length+".";
+      $("#lcupHint").textContent = "Pick another team to play, or replay by clicking "+state.pick+" again.";
+      $("#lcupOpts").innerHTML = ""; $("#lcupFb").textContent = "";
+      $("#lcupBar").style.width = "100%";
+      $("#lcupRound").textContent = QUESTIONS.length+" / "+QUESTIONS.length;
+      return;
+    }
+    var q = QUESTIONS[state.round];
+    $("#lcupQ").textContent = q.q;
+    $("#lcupHint").textContent = "Team "+state.pick+" · question "+(state.round+1)+" of "+QUESTIONS.length;
+    $("#lcupFb").textContent = ""; $("#lcupFb").className = "lcup-fb";
+    $("#lcupOpts").innerHTML = q.opts.map(function(o,i){
+      return '<button data-opt="'+i+'">'+o+'</button>';
+    }).join("");
+    $("#lcupOpts").querySelectorAll("[data-opt]").forEach(function(b){
+      b.addEventListener("click", function(){ answer(+b.dataset.opt); });
+    });
+    var p = Math.round(state.round / QUESTIONS.length * 100);
+    $("#lcupBar").style.width = p+"%";
+    $("#lcupRound").textContent = state.round+" / "+QUESTIONS.length;
+  }
+
+  function answer(i){
+    var q = QUESTIONS[state.round];
+    var btns = $("#lcupOpts").querySelectorAll("button");
+    btns.forEach(function(b){ b.disabled = true; });
+    if (i === q.a){
+      btns[i].classList.add("correct");
+      state.score++; SCORES[state.pick] = (SCORES[state.pick]||0)+1;
+      $("#lcupFb").textContent = "Correct! +1 for Team "+state.pick;
+      $("#lcupFb").className = "lcup-fb good";
+    } else {
+      btns[i].classList.add("wrong");
+      btns[q.a].classList.add("correct");
+      $("#lcupFb").textContent = "Not quite. The answer is: "+q.opts[q.a];
+      $("#lcupFb").className = "lcup-fb bad";
+    }
+    renderStand();
+    setTimeout(function(){ state.round++; renderRound(); }, 1100);
+  }
+
+  function renderStand(){
+    var arr = TEAMS.map(function(t){ return {name:"Team "+t.name,color:t.color,pts:SCORES[t.name]||0}; });
+    arr.sort(function(a,b){ return b.pts-a.pts; });
+    var max = Math.max(1, arr[0].pts);
+    $("#lcupStand").innerHTML = arr.map(function(s){
+      var w = Math.round(s.pts/max*100);
+      return '<div class="row2"><span>'+s.name+'</span>'+
+             '<span class="trk"><i style="width:'+w+'%;background:'+s.color+'"></i></span>'+
+             '<span class="v">'+s.pts+'</span></div>';
+    }).join("");
+  }
+
+  renderTeams(); renderRound(); renderStand();
+})();
+</script>
+<!-- ===== END LEADERSHIP CUP ===== -->
 
 /* ---------- Anniversaries ---------- */
 const ANNIV=[

@@ -343,6 +343,99 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 .pill.c-balance{background:#e3e9fa;color:#2f4a9c}
 .pill.c-fun{background:var(--plum-soft);color:var(--plum)}
 .wb-count{font-size:12px;color:var(--muted);margin:-6px 0 12px}
+/* ===== Leader dashboard (My Team upgrade) ===== */
+#mBg{z-index:50} /* recognize popup sits above the 1:1 report */
+.ld-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px;align-items:stretch}
+.ld-h{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.ld-h > div:first-child{flex:1;min-width:200px}
+.seg{display:inline-flex;border:1px solid #c9c9d0;border-radius:4px;overflow:hidden;flex:none}
+.seg button{background:#fff;border:0;border-left:1px solid #c9c9d0;padding:5px 11px;font-size:12px;font-weight:600;color:var(--muted)}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--plum);color:#fff}
+.trend{position:relative}
+.trend svg{display:block;width:100%;height:auto;overflow:visible}
+.trend .gl{stroke:#ececf0;stroke-width:1}
+.trend .ax{font-size:11px;fill:var(--muted);font-family:var(--body)}
+.trend .ax.now{fill:var(--ink);font-weight:700}
+.trend .goal{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4;opacity:.55}
+.trend .goalt{font-size:11px;fill:var(--ink);font-weight:600;font-family:var(--body)}
+.trend .vl{font-size:12px;fill:var(--ink);font-weight:700;font-family:var(--body)}
+.trend .hit{fill:transparent;cursor:default}
+.trend .hit:hover + .b, .trend .b.hov{opacity:.8}
+.ld-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;border-radius:4px;padding:6px 9px;white-space:nowrap;transform:translate(-50%,-100%);margin-top:-8px;display:none;z-index:2;line-height:1.35}
+.ld-tip b{font-variant-numeric:tabular-nums}
+.ld-foot{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.ld-count{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.acts{list-style:none;margin:0;padding:0}
+.acts li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.acts li:first-child{border-top:0;padding-top:2px}
+.acts input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--plum)}
+.acts .t{font-weight:700;font-size:13px}
+.acts .d{font-size:12px;color:var(--muted);margin-top:1px}
+.acts li.done .t{text-decoration:line-through;color:var(--muted)}
+.acts li.done .btn{visibility:hidden}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:3px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.tag.hi{background:#f8e1dc;color:var(--bad)}
+.tag.md{background:var(--warn-soft);color:#7a4a08}
+.tag.lo{background:#eeeef1;color:var(--muted)}
+.tag.cat{background:var(--plum-soft);color:var(--plum)}
+.sp-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.sp-row:first-child{border-top:0;padding-top:2px}
+.sp-row .t{font-size:13px}
+.sp-row .why{font-size:12px;color:var(--muted);margin-top:2px}
+.sp-row .bt{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sp-row.sent .t{color:var(--muted)}
+.sp-empty{font-size:13px;color:var(--muted);padding:6px 0}
+.ld-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:9px 16px;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:70;display:none}
+.ld-toast.on{display:block}
+
+/* 1:1 report */
+.modal.wide{max-width:780px}
+.rep-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.rep-head .av{width:44px;height:44px;font-size:15px}
+.rep-head h3{font-size:18px}
+.rep-head .sub{font-size:12.5px;color:var(--muted)}
+.rep-head .seg{margin-left:auto}
+.rep-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.rep-stats div{border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.rep-stats b{display:block;font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.rep-stats b.sm{font-size:15px;padding:4px 0 3px}
+.rep-stats span{font-size:11.5px;color:var(--muted);font-weight:600}
+.rep-sec{margin-top:18px}
+.rep-sec h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.rep-legend{display:flex;gap:14px;font-size:12px;color:var(--ink);margin:2px 0 6px}
+.rep-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rep-note{font-size:12px;color:var(--muted);margin:4px 0 0}
+.rep-ai{background:var(--plum-soft);border:1px solid #e6c6d7;border-radius:4px;padding:12px 14px}
+.rep-ai p{margin:6px 0 0;font-size:13px}
+.rep-ai ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.rep-ai li{margin:3px 0}
+.rep-list{list-style:none;margin:0;padding:0}
+.rep-list li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.rep-list li:first-child{border-top:0}
+.rep-list .m{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:1px}
+.rep-q{border-left:3px solid var(--plum);padding:4px 0 4px 12px;margin:8px 0;font-size:13px}
+.rep-q small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.vbar{display:grid;grid-template-columns:120px 1fr 28px;gap:8px;align-items:center;font-size:12.5px;margin:5px 0}
+.vbar span:nth-child(2){height:8px;background:#ececf0;border-radius:99px;overflow:hidden}
+.vbar i{display:block;height:100%;background:var(--plum);border-radius:99px}
+.vbar b{text-align:right;font-variant-numeric:tabular-nums}
+.rep-tbl{min-width:0;font-size:12px;margin-top:6px}
+.rep-tbl th,.rep-tbl td{padding:5px 6px;text-align:center}
+.rep-tbl th:first-child,.rep-tbl td:first-child{text-align:left}
+details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:pointer;margin-top:4px}
+@media (max-width:960px){ .ld-grid{grid-template-columns:1fr} }
+@media (max-width:600px){ .rep-stats{grid-template-columns:repeat(2,1fr)} .sp-row{grid-template-columns:auto 1fr} .sp-row .bt{grid-column:1/-1;justify-content:flex-start} }
+@media print{
+  body.rep-open > *:not(#repBg){display:none !important}
+  body.rep-open #repBg{position:static;display:block;background:none;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.rep-open #repBg .modal{box-shadow:none;max-height:none;max-width:none;overflow:visible}
+  body.rep-open #repBg .mf, body.rep-open #repBg .x, body.rep-open #repBg .seg{display:none !important}
+  details.rep-det{display:block} details.rep-det > *{display:block}
+}
+/* "Managers only" label above the My Team tab */
+.navbar nav a.mgr-only{position:relative}
+.navbar nav a .roletag{position:absolute;top:1px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d9b45a;white-space:nowrap;line-height:1.2;pointer-events:none}
 </style>
 </head>
 <body>
@@ -366,7 +459,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
   <nav aria-label="Culture Cloud">
     <a href="#home" data-v="home">Home</a>
     <a href="#ask" data-v="ask">Ask <span class="newtag">NEW</span></a>
-    <a href="#team" data-v="team">My Team</a>
+    <a href="#team" data-v="team" class="mgr-only" title="Only managers see this tab">My Team<span class="roletag">Managers only</span></a>
     <a href="#initiatives" data-v="initiatives">Initiatives</a>
     <a href="#anniversaries" data-v="anniversaries">Anniversaries</a>
     <a href="#wellbeing" data-v="wellbeing">Wellbeing</a>
@@ -508,11 +601,11 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
   </div>
 </section>
 
-<!-- ================= MY TEAM (Jordan) ================= -->
+<!-- ================= MY TEAM (Jordan) — leader dashboard ================= -->
 <section class="view" id="v-team">
-  <div class="ptitle"><div><h1>My Team</h1><p>Store #14 · 7 team members. Recognitions Maya sends on the Home tab show up here.</p></div></div>
+  <div class="ptitle"><div><h1>My Team</h1><p>Store #14 · 7 team members · Week of Nov 30. Recognitions Maya sends on the Home tab show up here.</p></div></div>
   <div class="tiles">
-    <div class="tile"><div class="n" id="tGivers">2 / 7</div><div class="l">Gave recognition in the last 30 days</div></div>
+    <div class="tile"><div class="n" id="tGivers">3 / 7</div><div class="l">Gave recognition in the last 30 days</div></div>
     <div class="tile"><div class="n" id="tOver" style="color:var(--bad)">3</div><div class="l">Not recognized in 30+ days</div></div>
     <div class="tile"><div class="n" id="tNew">0 / 2</div><div class="l">New hires who've sent their first</div></div>
     <div class="tile"><div class="n" id="tMine">3</div><div class="l">Recognitions you sent this month</div></div>
@@ -522,13 +615,44 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
     <p id="insightText"></p>
     <button class="btn" id="insightBtn">Recognize now</button>
   </div>
+
+  <div class="ld-grid">
+    <div class="card">
+      <div class="ld-h">
+        <div><h3>Recognition trends</h3><p class="sub" id="trSub"></p></div>
+        <div class="seg" role="group" aria-label="Trend measure">
+          <button data-tr="givers" aria-pressed="true">Givers</button><button data-tr="sent" aria-pressed="false">Recognitions sent</button>
+        </div>
+      </div>
+      <div class="trend" id="trend"></div>
+      <p class="ld-foot" id="trFoot"></p>
+    </div>
+    <div class="card">
+      <div class="ld-h">
+        <div><h3>This week's AI action list</h3><p class="sub">Built every Monday from shifts, store metrics and recognition activity. You decide what to act on.</p></div>
+        <span class="ld-count" id="actCount"></span>
+      </div>
+      <ul class="acts" id="acts"></ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <div class="ld-h">
+      <div><h3>AI-spotted contributions</h3><p class="sub">Tasks your team completed that the AI thinks deserve recognition. People who haven't been recognized in a while are listed first.</p></div>
+      <div class="seg" role="group" aria-label="Filter contributions" id="spFilter">
+        <button data-f="All" aria-pressed="true">All</button><button data-f="Training" aria-pressed="false">Training</button><button data-f="Customers" aria-pressed="false">Customers</button><button data-f="Operations" aria-pressed="false">Operations</button>
+      </div>
+    </div>
+    <div id="spList"></div>
+  </div>
+
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>Team member</th><th>Status</th><th>Last recognized</th><th>Sent (30 days)</th><th>Kickstart</th><th>AI spotted</th><th></th></tr></thead>
+      <thead><tr><th>Team member</th><th>Status</th><th>Last recognized</th><th>Sent (30 days)</th><th>Kickstart</th><th>1:1 report</th><th></th></tr></thead>
       <tbody id="teamRows"></tbody>
     </table>
   </div>
-  <div class="note" style="margin-top:14px"><b>Talking point:</b> According to the brief, 29% of managers have never sent recognition, and leaders don't know who's being overlooked. This view shows both at a glance, and the AI drafts the card so recognizing someone takes one click.</div>
+  <div class="note" style="margin-top:14px"><b>Talking point:</b> According to the brief, 29% of managers have never sent recognition, and leaders don't know who's being overlooked. This page turns the data into a short weekly to-do list, shows which completed tasks deserve recognition, and gives managers a 6- or 12-month report to bring to one-on-ones. The AI suggests, and the manager decides and sends.</div>
 </section>
 
 <!-- ================= INITIATIVES ================= -->
@@ -822,6 +946,15 @@ showWellbeing();
     <div class="mf"><button class="btn ghost" id="mRedo">Try again</button><button class="btn" id="mSend">Send recognition</button></div>
   </div>
 </div>
+<!-- 1:1 report modal (leader dashboard) -->
+<div class="modal-bg" id="repBg" role="dialog" aria-modal="true" aria-labelledby="repTitle">
+  <div class="modal wide">
+    <div class="mh"><h2 id="repTitle">1:1 report</h2><button class="x" id="repX" aria-label="Close">×</button></div>
+    <div class="mb" id="repBody"></div>
+    <div class="mf"><button class="btn ghost" id="repPrint">Print / save PDF</button><button class="btn ghost" id="repRec">Recognize</button><button class="btn" id="repClose">Done</button></div>
+  </div>
+</div>
+<div class="ld-toast" id="ldToast" role="status" aria-live="polite"></div>
 <div class="confetti" id="confetti"></div>
 
 <script>
@@ -1167,15 +1300,73 @@ document.querySelectorAll("[data-ask]").forEach(b=>b.addEventListener("click",()
 }));
 function renderCtx(){ $("#cxPts").textContent = fmt(POINTS+gamePts+annPts); $("#cxSent").textContent = mayaSent; $("#cxKick").textContent = pct()+"%"; $("#cxSpots").textContent = openSpots().length; }
 
-/* ---------- My Team ---------- */
+/* ---------- My Team: leader dashboard ---------- */
 const teamOrder = ["dev","sam","priya","lena","ana","maya","marco"];
-let mFor = null;
+let mFor = null, mTask = null, mContrib = null;
+const nudged = new Set(), manualDone = new Set(), reportsOpened = new Set(), dismissed = new Set(), contribSent = new Set();
+let trMode = "givers", spF = "All", annivSent = false;
+
+/* Sample history (fictional). Months Jan–Dec 2026, oldest first. null = not on the team yet. */
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const hist = {
+  priya:{since:"Sep 2024", recv:[3,2,4,3,3,5,4,3,4,5,4,2], given:[4,3,5,4,4,5,6,4,5,6,5,2], peers:9, vals:{"Helping Hand":5,"Teamwork":4,"Above & Beyond":2,"Customer First":1},
+    hi:[[2,"Earned her espresso trainer certification"],[5,"Led the summer menu launch training"],[8,"Covered the store during Jordan's vacation week"],[11,"Trained 2 new hires on the espresso bar"]],
+    q:[["ana",10,"Two new hires trained in one week, and both are already pulling great shots."],["lena",6,"You always jump in before anyone has to ask."]]},
+  ana:{since:"Jun 2023", recv:[2,1,2,2,1,3,2,2,1,2,2,1], given:[3,2,3,2,2,3,2,2,3,2,3,1], peers:7, vals:{"Teamwork":4,"Above & Beyond":3,"Helping Hand":2,"Customer First":1},
+    hi:[[1,"Rebuilt the weekly schedule template"],[6,"Cut overtime hours 12% without short-staffing"],[11,"Fixed the weekend schedule conflict"]],
+    q:[["jordan",9,"The new schedule saved me hours every week. Thank you."]]},
+  lena:{since:"Aug 2025", recv:[1,2,1,2,1,2,2,1,2,1,2,1], given:[1,1,0,1,1,1,0,1,1,1,1,0], peers:6, vals:{"Above & Beyond":4,"Teamwork":3,"Customer First":2,"Helping Hand":1},
+    hi:[[3,"Set up the new pastry case layout"],[7,"Perfect score on the health inspection checklist"],[11,"Restocked the back room before inventory"]],
+    q:[["priya",11,"Thank you for restocking the back room before inventory. You saved us an hour on Friday!"]]},
+  sam:{since:"Apr 2025", recv:[2,3,2,2,1,2,1,1,1,1,0,0], given:[3,2,3,2,2,1,1,1,0,0,0,0], peers:6, vals:{"Customer First":5,"Teamwork":3,"Above & Beyond":1,"Helping Hand":1},
+    hi:[[0,"Top drive-thru speed in the district for January"],[4,"Ran the Mother's Day rush with two people out"],[11,"Had zero order errors through the holiday rush"]],
+    q:[["priya",4,"You kept the line calm and moving on the busiest day of the year."]]},
+  dev:{since:"Jan 2026", recv:[0,1,1,0,1,0,1,0,1,1,0,0], given:[0,0,0,0,0,0,0,0,0,0,0,0], peers:4, vals:{"Teamwork":3,"Helping Hand":2,"Above & Beyond":1},
+    hi:[[3,"Picked up 6 open shifts during spring break"],[9,"Learned the cold brew process in one week"],[11,"Covered 3 extra shifts, including Maya's Tuesday close"]],
+    q:[["lena",8,"Thanks for swapping with me on short notice. Huge help."]]},
+  maya:{since:"Nov 2026", recv:[null,null,null,null,null,null,null,null,null,null,0,1], given:[null,null,null,null,null,null,null,null,null,null,0,0], peers:1, vals:{"Customer First":1},
+    hi:[[11,"Handled the Saturday rush in her first week"]],
+    q:[["jordan",11,"You jumped right in during the Saturday rush. Customers noticed, and so did I."]]},
+  marco:{since:"Nov 2026", recv:[null,null,null,null,null,null,null,null,null,null,0,0], given:[null,null,null,null,null,null,null,null,null,null,0,0], peers:0, vals:{},
+    hi:[[11,"Finished all onboarding modules 4 days early"]], q:[]}
+};
+/* Keep the newest month live with what happens in the demo */
+function liveHist(id){
+  const h = hist[id], r = h.recv.slice(), g = h.given.slice();
+  if (managerSent.has(id)) r[11] = (r[11]||0) + 1;
+  if (id==="maya") g[11] = mayaSent;
+  if (sentTo.has(id)) r[11] = (r[11]||0) + 1;
+  return {r,g};
+}
+
+/* Completed tasks the AI flags as worth recognizing (fictional sources) */
+const contribs = [
+  {id:"c1", who:"sam",   task:"Had zero order errors through the holiday rush", cat:"Customers", src:"Store metrics · Sat"},
+  {id:"c2", who:"dev",   task:"Covered 3 extra shifts, including Maya's Tuesday close", cat:"Operations", src:"Shift swaps · Tue"},
+  {id:"c3", who:"marco", task:"Finished all onboarding modules 4 days early", cat:"Training", src:"Learning system · Wed"},
+  {id:"c4", who:"priya", task:"Trained 2 new hires on the espresso bar", cat:"Training", src:"Training record · Mon"},
+  {id:"c5", who:"lena",  task:"Restocked the back room before inventory without being asked", cat:"Operations", src:"Team chat · Thu"},
+  {id:"c6", who:"ana",   task:"Fixed the weekend schedule conflict", cat:"Operations", src:"Scheduling · Fri"},
+  {id:"c7", who:"priya", task:"Earned a 4.9 average customer rating on her shifts this month", cat:"Customers", src:"Customer survey · Sun"}
+];
+function urgency(id){
+  const d = people[id].lastRecv;
+  if (d===null) return {k:"hi", l:"High", w:"New hire, never recognized", s:999};
+  if (d===0) return {k:"lo", l:"Low", w:"Recognized today", s:0};
+  if (d>=30) return {k:"hi", l:"High", w:`Not recognized in ${d} days`, s:d};
+  if (d>=10) return {k:"md", l:"Medium", w:`Last recognized ${d} days ago`, s:d};
+  return {k:"lo", l:"Low", w:`Recognized ${d} days ago`, s:d};
+}
+
 function statusPill(p){
   const map = {active:["active","Active giver"],quiet:["quiet","Hasn't given yet"],lapsed:["lapsed","Stopped giving"],new:["new","New hire"]};
   let s = p.status; if (s!=="new" && p.sent30>0) s="active";
   return `<span class="pill ${map[s][0]}">${map[s][1]}</span>`;
 }
+const lc = s => s.charAt(0).toLowerCase()+s.slice(1);
+
 function renderTeam(){
+  /* table */
   $("#teamRows").innerHTML = teamOrder.map(id=>{
     const p = people[id];
     const recv = p.lastRecv===null ? `<span class="over">Never</span>` : p.lastRecv===0 ? "Today" : p.lastRecv>=30 ? `<span class="over">${p.lastRecv} days ago</span>` : `${p.lastRecv} days ago`;
@@ -1183,36 +1374,137 @@ function renderTeam(){
     if (id==="maya"){ const k=pct(); kick = `<span class="mini"><i style="width:${k}%"></i></span>${k}%`; }
     if (id==="marco") kick = `<span class="mini"><i style="width:0%"></i></span>0%`;
     const done = managerSent.has(id);
-    return `<tr><td><div class="who"><span class="av" style="background:${p.color}">${initials(p.name)}</span><span><b>${p.name}</b><small>${p.role}</small></span></div></td><td>${statusPill(p)}</td><td class="num">${recv}</td><td class="num">${p.sent30}</td><td class="num">${kick}</td><td style="color:var(--muted);max-width:230px">${p.spotted}</td><td><button class="btn ghost sm" data-rec="${id}" ${done?"disabled":""}>${done?"Sent ✓":"Recognize"}</button></td></tr>`;
+    return `<tr><td><div class="who"><span class="av" style="background:${p.color}">${initials(p.name)}</span><span><b>${p.name}</b><small>${p.role}</small></span></div></td><td>${statusPill(p)}</td><td class="num">${recv}</td><td class="num">${p.sent30}</td><td class="num">${kick}</td><td><button class="linkbtn" data-rep="${id}">View report</button></td><td><button class="btn ghost sm" data-rec="${id}" ${done?"disabled":""}>${done?"Sent ✓":"Recognize"}</button></td></tr>`;
   }).join("");
-  $("#teamRows").querySelectorAll("[data-rec]").forEach(b=>b.addEventListener("click",()=>openM(b.dataset.rec)));
+
+  /* tiles */
   const givers = teamOrder.filter(id=>people[id].sent30>0).length;
   const over = teamOrder.filter(id=>people[id].lastRecv===null || people[id].lastRecv>=30).length;
   $("#tGivers").textContent = `${givers} / ${teamOrder.length}`;
   $("#tOver").textContent = over; $("#tOver").style.color = over ? "var(--bad)" : "var(--good)";
   $("#tNew").textContent = `${["maya","marco"].filter(id=>people[id].sent30>0).length} / 2`;
   $("#tMine").textContent = 3 + managerSent.size;
+
+  /* insight */
   const t = ["sam","dev","marco"].find(id=>!managerSent.has(id) && (people[id].lastRecv===null || people[id].lastRecv>=30));
   $("#insight").classList.toggle("hidden", !t);
   if (t){
     const p = people[t];
     $("#insightText").innerHTML = p.lastRecv===null
       ? `<b>${p.name}</b> started 2 weeks ago and hasn't been recognized yet. ${p.spotted}. New hires recognized in their first month are more likely to start giving themselves.`
-      : `<b>${p.name}</b> hasn't been recognized in ${p.lastRecv} days, but they ${p.spotted.charAt(0).toLowerCase()+p.spotted.slice(1)}.${p.status==="lapsed"?" Sam used to give often and stopped. Recognition from you could bring them back.":""}`;
+      : `<b>${p.name}</b> hasn't been recognized in ${p.lastRecv} days, but ${p.first} ${lc((contribs.find(c=>c.who===t)||{task:p.spotted}).task)}.${p.status==="lapsed"?" Sam used to give often and stopped. Recognition from you could bring them back.":""}`;
     $("#insightBtn").onclick = ()=>openM(t);
   }
+
+  renderTrend(); renderActions(); renderSpotted();
 }
-async function openM(id){
+
+/* --- Trend chart --- */
+const WEEKS = ["Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16","Nov 23","This week"];
+function trendData(){
+  const givers = teamOrder.filter(id=>people[id].sent30>0).length;
+  const sentNow = 2 + mayaSent + managerSent.size;
+  return trMode==="givers"
+    ? {vals:[5,5,5,4,4,3,3,givers], max:7, goal:7, unit:["giver","givers"], tip:"gave in the 30 days before"}
+    : {vals:[9,11,8,8,6,5,4,sentNow], max:Math.max(12,sentNow+1), goal:null, unit:["recognition","recognitions"], tip:"sent by the team"};
+}
+function renderTrend(){
+  const d = trendData(), W=560, H=210, L=26, R=8, T=18, B=26, n=d.vals.length;
+  const pw = W-L-R, ph = H-T-B, slot = pw/n, bw = Math.min(34, slot*0.56);
+  const y = v => T + ph - (v/d.max)*ph;
+  const ticks = d.max<=8 ? [0, Math.round(d.max/2), d.max] : [0, Math.round(d.max/2), d.max];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${trMode==="givers"?"Team members who gave in the last 30 days":"Recognitions sent by the team"}, by week">`;
+  ticks.forEach(v=>{ s += `<line class="gl" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+  if (d.goal){ s += `<line class="goal" x1="${L}" x2="${W-R}" y1="${y(d.goal)}" y2="${y(d.goal)}"/><text class="goalt" x="${W-R}" y="${y(d.goal)-6}" text-anchor="end">Goal: all 7 give each month</text>`; }
+  d.vals.forEach((v,i)=>{
+    const cx = L + slot*i + slot/2, x = cx - bw/2, top = y(v), h = Math.max(0, T+ph-top), r = Math.min(4, h);
+    const path = h>0 ? `M${x},${T+ph} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${T+ph} Z` : "";
+    s += `<rect class="hit" data-i="${i}" x="${L+slot*i}" y="${T}" width="${slot}" height="${ph}"/>`;
+    s += `<path class="b" data-i="${i}" d="${path}" fill="var(--plum)" opacity="${i===n-1?1:.72}"/>`;
+    s += `<text class="ax${i===n-1?" now":""}" x="${cx}" y="${H-8}" text-anchor="middle">${WEEKS[i]}</text>`;
+    if (i===n-1) s += `<text class="vl" x="${cx}" y="${top-6}" text-anchor="middle">${v}</text>`;
+  });
+  s += `</svg><div class="ld-tip" id="trTip"></div>`;
+  const box = $("#trend"); box.innerHTML = s;
+  const tip = $("#trTip");
+  box.querySelectorAll(".hit").forEach(h=>{
+    h.addEventListener("mousemove", e=>{
+      const i = +h.dataset.i, v = d.vals[i], rb = box.getBoundingClientRect();
+      box.querySelectorAll(".b").forEach(b=>b.classList.toggle("hov", +b.dataset.i===i));
+      tip.innerHTML = `${i===n-1?"This week (Nov 30)":"Week of "+WEEKS[i]}<br><b>${v}</b> ${v===1?d.unit[0]:d.unit[1]} ${d.tip}`;
+      tip.style.display="block"; tip.style.left = (e.clientX-rb.left)+"px"; tip.style.top = (e.clientY-rb.top)+"px";
+    });
+    h.addEventListener("mouseleave", ()=>{ tip.style.display="none"; box.querySelectorAll(".b").forEach(b=>b.classList.remove("hov")); });
+  });
+  const first = d.vals[0], last = d.vals[n-1];
+  $("#trSub").textContent = trMode==="givers" ? "Team members who gave recognition in the past 30 days, by week" : "Recognitions the team sent each week";
+  $("#trFoot").textContent = trMode==="givers"
+    ? (last>=first ? `Back to ${last} of 7 givers. The new-hire Kickstart and this week's actions target the people who aren't giving yet.` : `Down from ${first} givers in mid-October to ${last}. Sam stopped giving in September and Dev hasn't started. Both are on this week's action list.`)
+    : (last>=6 ? `${last} sent this week, the most since October.` : `Sending has slowed since October. Each recognition you or the team sends this week adds to the last bar.`);
+}
+document.querySelectorAll("[data-tr]").forEach(b=>b.addEventListener("click",()=>{
+  trMode = b.dataset.tr; document.querySelectorAll("[data-tr]").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderTrend();
+}));
+
+/* --- AI weekly action list --- */
+function actionItems(){
+  return [
+    {k:"sam", t:"Recognize Sam", d:`${people.sam.lastRecv>0?people.sam.lastRecv+" days without recognition. ":""}He gave often until September, then stopped.`, btn:"Recognize", done:managerSent.has("sam"), go:()=>openM("sam")},
+    {k:"marco", t:"Give Marco his first recognition", d:"Two weeks in and never recognized. He finished onboarding 4 days early.", btn:"Recognize", done:managerSent.has("marco"), go:()=>openM("marco")},
+    {k:"dev", t:"Encourage Dev to send his first", d:"Recognized 6 times this year but hasn't sent one. A nudge with suggested teammates often gets the first send.", btn:"Send nudge", done:nudged.has("dev"), go:()=>{ nudged.add("dev"); toast("Nudge sent to Dev, with 3 suggested teammates to recognize"); renderActions(); }},
+    {k:"priya", t:"Priya's 2-year anniversary is Dec 12", d:"Plan a message now so it lands on the day.", btn:"Draft message", done:annivSent, go:()=>openM("priya", "reaches 2 years at Ridgeline on Dec 12 (work anniversary)", "Anniversaries · Dec 12", "anniv")},
+    {k:"lena", t:"Prep for Thursday's 1:1 with Lena", d:"Her 6-month report is ready to review.", btn:"Open report", done:reportsOpened.has("lena"), go:()=>openReport("lena")}
+  ];
+}
+function renderActions(){
+  const items = actionItems();
+  const isDone = a => a.done || manualDone.has(a.k);
+  $("#actCount").textContent = `${items.filter(isDone).length} of ${items.length} done`;
+  $("#acts").innerHTML = items.map((a,i)=>`<li class="${isDone(a)?"done":""}"><input type="checkbox" aria-label="Mark done: ${a.t}" data-ak="${a.k}" ${isDone(a)?"checked":""}><div><div class="t">${a.t}</div><div class="d">${a.d}</div></div><button class="btn ghost sm" data-ai="${i}">${a.btn}</button></li>`).join("");
+  $("#acts").querySelectorAll("[data-ai]").forEach(b=>b.addEventListener("click",()=>items[+b.dataset.ai].go()));
+  $("#acts").querySelectorAll("[data-ak]").forEach(c=>c.addEventListener("change",()=>{ c.checked ? manualDone.add(c.dataset.ak) : manualDone.delete(c.dataset.ak); renderActions(); }));
+}
+
+/* --- AI-spotted contributions --- */
+function renderSpotted(){
+  const list = contribs.filter(c=>!dismissed.has(c.id) && (spF==="All" || c.cat===spF))
+    .sort((a,b)=>(contribSent.has(a.id)-contribSent.has(b.id)) || (urgency(b.who).s-urgency(a.who).s));
+  $("#spList").innerHTML = list.length ? list.map(c=>{
+    const p = people[c.who], u = urgency(c.who), sent = contribSent.has(c.id);
+    return `<div class="sp-row ${sent?"sent":""}"><span class="av" style="background:${p.color}">${initials(p.name)}</span><div><div class="t"><b>${p.name}</b> · ${c.task}</div><div class="why"><span class="tag cat">${c.cat}</span>${sent?"Recognized by you ✓":`<span class="tag ${u.k}">${u.l}</span>${u.w}`} · ${c.src}</div></div><div class="bt">${sent?"":`<button class="btn sm" data-sp="${c.id}">Recognize</button><button class="btn ghost sm" data-dis="${c.id}">Not now</button>`}</div></div>`;
+  }).join("") : `<p class="sp-empty">Nothing waiting in this category. Nice work.</p>`;
+  $("#spList").querySelectorAll("[data-sp]").forEach(b=>b.addEventListener("click",()=>{ const c = contribs.find(x=>x.id===b.dataset.sp); openM(c.who, lc(c.task), c.src, c.id); }));
+  $("#spList").querySelectorAll("[data-dis]").forEach(b=>b.addEventListener("click",()=>{ dismissed.add(b.dataset.dis); renderSpotted(); toast("Hidden for this week. The AI won't suggest it again."); }));
+}
+$("#spFilter").querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{
+  spF = b.dataset.f; $("#spFilter").querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed", x===b)); renderSpotted();
+}));
+
+/* table buttons (delegated so re-renders keep working) */
+$("#teamRows").addEventListener("click", e=>{
+  const r = e.target.closest("[data-rec]"), p = e.target.closest("[data-rep]");
+  if (r) openM(r.dataset.rec); else if (p) openReport(p.dataset.rep);
+});
+
+let toastT = null;
+function toast(msg){ const t=$("#ldToast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("on"), 2600); }
+
+/* --- Recognize modal (manager) --- */
+async function openM(id, task, src, contribId){
   mFor = id; const p = people[id];
+  const c0 = contribs.find(c=>c.who===id && !contribSent.has(c.id));
+  mTask = task || lc(c0 ? c0.task : p.spotted); mContrib = contribId || (task ? null : (c0 ? c0.id : null));
   $("#mTitle").textContent = `Recognize ${p.first}`;
-  $("#mSub").innerHTML = `<span class="pill ai">AI SPOTTED</span> ${p.spotted} · ${p.src}`;
+  $("#mSub").innerHTML = `<span class="pill ai">${contribId==="anniv"?"ANNIVERSARY":"AI SPOTTED"}</span> ${mTask.charAt(0).toUpperCase()+mTask.slice(1)} · ${src || (c0 && !task ? c0.src : p.src)}`;
   $("#mMsg").value = ""; $("#mBg").classList.add("on");
   await mDraft();
 }
 async function mDraft(){
   const p = people[mFor];
   $("#mThinking").textContent = "✦ Drafting…"; $("#mSend").disabled = true; $("#mRedo").disabled = true;
-  const d = await aiDraft(p.first, (p.spotted.charAt(0).toLowerCase()+p.spotted.slice(1)), "manager");
+  const d = (mContrib==="anniv" && !sample)
+    ? {message:`Happy 2-year anniversary, ${p.first}! You've trained half of this store, and the way you jump in before anyone asks sets the tone for all of us. Thank you for two great years.`, value:"Helping Hand"}
+    : await aiDraft(p.first, mTask, "manager");
   $("#mMsg").value = d.message;
   $("#mThinking").textContent = `Suggested value: ${d.value}. ${sample?"Drafted by AI.":"Template draft (AI unavailable here)."}`;
   $("#mSend").disabled = false; $("#mRedo").disabled = false;
@@ -1221,9 +1513,115 @@ $("#mRedo").addEventListener("click", mDraft);
 $("#mX").addEventListener("click", ()=>$("#mBg").classList.remove("on"));
 $("#mBg").addEventListener("click", e=>{ if (e.target.id==="mBg") $("#mBg").classList.remove("on"); });
 $("#mSend").addEventListener("click", ()=>{
-  people[mFor].lastRecv = 0; managerSent.add(mFor);
+  if (mContrib==="anniv") annivSent = true;
+  else {
+    people[mFor].lastRecv = 0; managerSent.add(mFor);
+    contribs.filter(c=>c.who===mFor && (!mContrib || c.id===mContrib)).forEach(c=>contribSent.add(c.id));
+  }
   $("#mBg").classList.remove("on"); renderTeam(); confetti();
+  if (mContrib==="anniv") toast("Scheduled to send to Priya on Dec 12");
+  if ($("#repBg").classList.contains("on")) renderReport();
 });
+
+/* --- 1:1 performance report --- */
+let repFor = null, repSpan = 6;
+function openReport(id){
+  repFor = id; reportsOpened.add(id);
+  $("#repBg").classList.add("on"); document.body.classList.add("rep-open");
+  renderReport(); renderActions();
+}
+function closeReport(){ $("#repBg").classList.remove("on"); document.body.classList.remove("rep-open"); }
+function sum(a){ return a.reduce((t,v)=>t+(v||0),0); }
+function renderReport(){
+  const id = repFor, p = people[id], h = hist[id], {r,g} = liveHist(id);
+  const from = 12-repSpan, R = r.slice(from), G = g.slice(from), M = MONTHS.slice(from);
+  const onTeam = R.filter(v=>v!==null).length;
+  const tr = sum(R), tg = sum(G);
+  const scale = (sum(R)/Math.max(1,sum(r))) || 0;
+  const valEntries = Object.entries(h.vals);
+  const wsum = valEntries.reduce((t,[,w])=>t+w,0) || 1;
+  const vals = valEntries.map(([k,w])=>[k, Math.round(tr*w/wsum)]).filter(v=>v[1]>0).sort((a,b)=>b[1]-a[1]);
+  const peers = tr===0 ? 0 : Math.max(1, Math.min(tr, Math.round(h.peers*(repSpan===12?1:Math.max(scale,.6)))));
+  const top = vals[0] ? vals[0][0] : "None yet";
+  const span = `${M[0]}–${M[M.length-1]} 2026`;
+
+  /* chart: grouped bars, received vs given */
+  const W=700, H=180, L=24, Rr=6, T=12, B=24, pw=W-L-Rr, ph=H-T-B, slot=pw/repSpan, bw=Math.min(16, slot*0.3);
+  const mx = Math.max(4, ...R.map(v=>v||0), ...G.map(v=>v||0));
+  const y = v => T+ph-(v/mx)*ph;
+  const bar = (x,v,col)=>{ if(!v) return ""; const top=y(v), hh=T+ph-top, rr=Math.min(4,hh); return `<path d="M${x},${T+ph} V${top+rr} Q${x},${top} ${x+rr},${top} H${x+bw-rr} Q${x+bw},${top} ${x+bw},${top+rr} V${T+ph} Z" fill="${col}"/>`; };
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Recognitions received and given per month, ${span}">`;
+  [0, Math.round(mx/2), mx].forEach(v=>{ svg += `<line class="gl" x1="${L}" x2="${W-Rr}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`; });
+  M.forEach((m,i)=>{
+    const cx = L+slot*i+slot/2;
+    if (R[i]===null){ svg += `<text class="ax" x="${cx}" y="${T+ph-4}" text-anchor="middle">–</text>`; }
+    else { svg += bar(cx-bw-1, R[i], "#8c2b5b") + bar(cx+1, G[i], "#c4952a"); }
+    svg += `<text class="ax${i===M.length-1?" now":""}" x="${cx}" y="${H-6}" text-anchor="middle">${m}${i===M.length-1?" (to date)":""}</text>`;
+  });
+  svg += `</svg>`;
+
+  const hi = h.hi.filter(x=>x[0]>=from).sort((a,b)=>b[0]-a[0]);
+  const qs = h.q.filter(x=>x[1]>=from);
+  const summary = reportSummary(id, R, G, tr, tg, top, hi);
+
+  $("#repTitle").textContent = `1:1 report · ${p.first}`;
+  $("#repBody").innerHTML = `
+    <div class="rep-head"><span class="av" style="background:${p.color}">${initials(p.name)}</span><div><h3>${p.name}</h3><div class="sub">${p.role} · Store #14 · On the team since ${h.since}</div></div>
+      <div class="seg" role="group" aria-label="Report period"><button data-span="6" aria-pressed="${repSpan===6}">6 months</button><button data-span="12" aria-pressed="${repSpan===12}">12 months</button></div></div>
+    <div class="rep-stats">
+      <div><b>${tr}</b><span>Recognitions received</span></div>
+      <div><b>${tg}</b><span>Recognitions given</span></div>
+      <div><b>${peers}</b><span>Teammates who recognized ${p.first}</span></div>
+      <div><b class="sm">${top}</b><span>Most recognized value</span></div>
+    </div>
+    <div class="rep-ai"><span class="pill ai" style="background:var(--plum);color:#fff">AI SUMMARY</span><p>${summary.p}</p><b style="display:block;margin-top:8px;font-size:13px">Suggested talking points</b><ul>${summary.pts.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    <div class="rep-sec"><h4>Recognition by month · ${span}</h4>
+      <div class="rep-legend"><span><i style="background:#8c2b5b"></i>Received</span><span><i style="background:#c4952a"></i>Given</span></div>
+      <div class="trend">${svg}</div>
+      ${onTeam<repSpan?`<p class="rep-note">${p.first} joined in ${h.since}, so earlier months show a dash.</p>`:""}
+      <details class="rep-det"><summary>Show as table</summary><div style="overflow-x:auto"><table class="rep-tbl"><thead><tr><th></th>${M.map(m=>`<th>${m}</th>`).join("")}<th>Total</th></tr></thead><tbody>
+        <tr><td>Received</td>${R.map(v=>`<td>${v===null?"–":v}</td>`).join("")}<td><b>${tr}</b></td></tr>
+        <tr><td>Given</td>${G.map(v=>`<td>${v===null?"–":v}</td>`).join("")}<td><b>${tg}</b></td></tr></tbody></table></div></details>
+    </div>
+    <div class="rep-sec"><h4>Values teammates recognized</h4>${vals.length ? vals.map(([k,v])=>`<div class="vbar"><span>${k}</span><span><i style="width:${Math.round(v/vals[0][1]*100)}%"></i></span><b>${v}</b></div>`).join("") : `<p class="rep-note">No recognitions yet in this period.</p>`}</div>
+    <div class="rep-sec"><h4>Contributions the AI noticed</h4><ul class="rep-list">${hi.map(x=>`<li><span class="m">${MONTHS[x[0]]}</span><span>${x[1]}</span></li>`).join("") || `<li><span class="m">–</span><span>None in this period.</span></li>`}</ul></div>
+    ${qs.length?`<div class="rep-sec"><h4>What teammates said</h4>${qs.map(x=>`<div class="rep-q">"${x[2]}"<small>${people[x[0]].name} · ${MONTHS[x[1]]}</small></div>`).join("")}</div>`:""}
+    <p class="rep-note" style="margin-top:16px">Sample data for the prototype. In the product, this report pulls from Culture Cloud recognition history plus the data sources the admin has approved.</p>`;
+  $("#repBody").querySelectorAll("[data-span]").forEach(b=>b.addEventListener("click",()=>{ repSpan = +b.dataset.span; renderReport(); }));
+  $("#repRec").textContent = managerSent.has(id) ? `Recognized ✓` : `Recognize ${p.first}`;
+  $("#repRec").disabled = managerSent.has(id);
+}
+function reportSummary(id, R, G, tr, tg, top, hi){
+  const p = people[id], f = p.first, pts = [];
+  const last3 = sum(G.slice(-3)), prev3 = sum(G.slice(-6,-3));
+  const recvLast3 = sum(R.slice(-3));
+  let para;
+  if (p.status==="new"){
+    para = `${f} is in the first month. ${tr ? `${f} has been recognized ${tr} time${tr>1?"s":""} so far` : `No one has recognized ${f} yet`}, and ${tg ? `has sent ${tg}` : "hasn't sent a recognition yet"}.`;
+    pts.push(id==="maya" ? `Check Kickstart progress: ${Math.min(mayaSent,GOAL)} of ${GOAL} recognitions sent toward the first pin.` : `Kickstart hasn't started yet. Show ${f} how to send a first recognition in under a minute.`);
+    if (hi[0]) pts.push(`Open with something specific: ${lc(hi[0][1])}.`);
+    pts.push(`Ask who has helped ${f} most so far. That's a natural first recognition to send.`);
+  } else {
+    para = `Over this period ${f} received ${tr} recognition${tr===1?"":"s"} and gave ${tg}. Teammates most often recognized ${f} for <b>${top}</b>.`;
+    if (tg===0) para += ` ${f} hasn't sent any recognition yet.`;
+    else if (prev3>0 && last3 <= prev3/2) para += ` Giving dropped from ${prev3} in the three months before to ${last3} in the last three.`;
+    else if (last3 >= prev3 && tg >= 8) para += ` ${f} is one of the store's most consistent givers.`;
+    if (p.lastRecv!==null && p.lastRecv>=30) pts.push(`It's been ${p.lastRecv} days since anyone recognized ${f}. Start by naming a recent win: ${lc(hi[0] ? hi[0][1] : p.spotted)}.`);
+    else if (hi[0]) pts.push(`Recognize the most recent contribution in person: ${lc(hi[0][1])}.`);
+    if (tg===0) pts.push(`Ask whether anything makes recognition hard, like time or not knowing what to write. Show ${f} the AI writer.`);
+    else if (prev3>0 && last3 <= prev3/2) pts.push(`Ask what changed around ${MONTHS[12-3-1]}. A drop in giving can be an early sign of disengagement or workload.`);
+    else if (tg >= 8) pts.push(`Consider asking ${f} to be a Kickstart buddy for Maya and Marco.`);
+    if (recvLast3===0 && tr>0) pts.push(`Recognition from the team has dried up. Mention ${f}'s work in the next team huddle.`);
+    pts.push(`Ask what ${f} wants to be known for in the next six months.`);
+  }
+  return {p:para, pts:pts.slice(0,3)};
+}
+$("#repX").addEventListener("click", closeReport);
+$("#repClose").addEventListener("click", closeReport);
+$("#repBg").addEventListener("click", e=>{ if (e.target.id==="repBg") closeReport(); });
+$("#repPrint").addEventListener("click", ()=>window.print());
+$("#repRec").addEventListener("click", ()=>openM(repFor));
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && !$("#mBg").classList.contains("on")) closeReport(); }, true);
 
 /* ---------- Impact ---------- */
 $("#funnel").innerHTML = [["Got a Kickstart nudge",100],["Opened the nudge",72],["Started the flow",58],["Sent first recognition",48],["Sent 2 or more",31],["Earned the pin (3 sends)",22]]

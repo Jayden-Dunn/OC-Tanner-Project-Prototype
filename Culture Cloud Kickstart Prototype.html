@@ -1949,7 +1949,7 @@ function gDone(win,note){
   const d=cur.d; let earned=win?d.pts:0; const first=!played.has(dayIdx), news=[];
   if (first){
     streak = lastPlayed===dayIdx-1 ? streak+1 : 1; lastPlayed=dayIdx; played.add(dayIdx);
-    ROAD.forEach(([n,p])=>{ if (streak>=n && !claimed.has(n)){ claimed.add(n); earned+=p; news.push(`Day nroadmapreward:+{p} pts`); } });
+    ROAD.forEach(([n,p])=>{ if (streak>=n && !claimed.has(n)){ claimed.add(n); earned+=p; news.push(`Day ${n} roadmap reward: +${p} pts`); } });
   }
   gamePts+=earned;
   lastRes={win,pts:win?d.pts:0,earned,first,streak,news,note,name:`${d.name} · ${d.lvl}`};
@@ -1968,8 +1968,8 @@ function wtAnswer(e){
   const [n,la,lo]=cur.ps[cur.i], R=Math.PI/180;
   const a=Math.sin((la-lat)*R/2)**2+Math.cos(lat*R)*Math.cos(la*R)*Math.sin((lo-lon)*R/2)**2;
   const km=Math.round(12742*Math.asin(Math.sqrt(a))), pts=Math.max(0,Math.round(100*Math.exp(-km/2500))); cur.score+=pts;
-  s.insertAdjacentHTML("beforeend",`<line x1="lon+180"y1="{90-lat}" x2="lo+180"y2="{90-la}" stroke="#7a1f5c" stroke-width="1" stroke-dasharray="3 2"/><circle cx="lon+180"cy="{90-lat}" r="3" fill="#7a1f5c"/><circle cx="lo+180"cy="{90-la}" r="3.5" fill="#2e8b57" stroke="#fff" stroke-width="1"/>`);
-  ("#gFb").textContent=`{n}: ${km.toLocaleString()} km away · ${pts} pts`; $("#gFb").style.color="var(--plum)";
+  s.insertAdjacentHTML("beforeend",`<line x1="${lon+180}" y1="${90-lat}" x2="${lo+180}" y2="${90-la}" stroke="#7a1f5c" stroke-width="1" stroke-dasharray="3 2"/><circle cx="${lon+180}" cy="${90-lat}" r="3" fill="#7a1f5c"/><circle cx="${lo+180}" cy="${90-la}" r="3.5" fill="#2e8b57" stroke="#fff" stroke-width="1"/>`);
+  $("#gFb").textContent=`${n}: ${km.toLocaleString()} km away · ${pts} pts`; $("#gFb").style.color="var(--plum)";
   setTimeout(gNext,1900);
 }
 /* Brew Word */
@@ -2000,7 +2000,7 @@ function diveSubmit(timeout){
   if (!cur||cur.lock) return; cur.lock=true; clearInterval(gT);
   const v=timeout?"":$("#dIn").value.trim().toLowerCase().replace(/^the /,""), p=cur.ps[cur.i];
   const hit=v.length>=3 ? p.a.find(([a])=>a===v||a.startsWith(v)) : null, t=hit?hit[1]:0; cur.score+=t;
-  ("#gFb").innerHTML=`{timeout?"Time’s up. ":""}<b>TIERS[t]</b>·+{t}`; $("#gFb").style.color="#7dd3fc";
+  $("#gFb").innerHTML=`${timeout?"Time’s up. ":""}<b>${TIERS[t]}</b> · +${t}`; $("#gFb").style.color="#7dd3fc";
   setTimeout(gNext,1300);
 }
 /* Merge */
@@ -2026,11 +2026,11 @@ function renderRoad(){
   let h=`<div class="rmwrap"><div class="rm"><div class="rn done"><i>⚑</i>Start</div>`;
   ROAD.forEach(([n,p],k)=>{
     const prev=pts[k], pct=Math.max(0,Math.min(100,(s-prev)/(n-prev)*100));
-    h+=`<div class="rs" style="flex:n-prev"><ustyle="width:{pct}%"></u></div><div class="rn s>=n?"done":k===nextI?"next":"""><i>{s>=n?"✓":n}</i>Day n<b>+{p} pts</b></div>`;
+    h+=`<div class="rs" style="flex:${n-prev}"><u style="width:${pct}%"></u></div><div class="rn ${s>=n?"done":k===nextI?"next":""}"><i>${s>=n?"✓":n}</i>Day ${n}<b>+${p} pts</b></div>`;
   });
   const nx=ROAD[nextI];
   $("#gRoad").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>🔥 ${s}-day streak</h3><button class="btn ghost sm" data-g="day">Prototype: skip to next day</button></div>
-    <p class="sub" style="margin-bottom:8px">${nx ? `Next reward in ${nx[0]-s} nx[0]-s===1?"day":"days":+{nx[1]} pts. ` : "You finished the roadmap. "}today?"Todayislockedin.":s>0?"Finishagametodaytokeepyourstreak.":"Finishagametodaytostartastreak."</p>{h}</div></div>`;
+    <p class="sub" style="margin-bottom:8px">${nx ? `Next reward in ${nx[0]-s} ${nx[0]-s===1?"day":"days"}: +${nx[1]} pts. ` : "You finished the roadmap. "}${today ? "Today is locked in." : s>0 ? "Finish a game today to keep your streak." : "Finish a game today to start a streak."}</p>${h}</div></div>`;
 }
 function renderArena(){
   let m;
@@ -2039,28 +2039,28 @@ function renderArena(){
     if (k==="word"){
       const st={}; cur.rows.forEach(g=>wEval(g,cur.ans).forEach((e,i)=>{ const l=g[i]; if(e==="c"||(e==="p"&&st[l]!=="c")||(e==="a"&&!st[l])) st[l]=e; }));
       const rows=Array.from({length:d.tries},(_,i)=>{ const g=cur.rows[i], ev=g?wEval(g,cur.ans):null, t=i===cur.rows.length?cur.cur:""; return `<div class="wrow">${[0,1,2,3,4].map(c=>`<i class="${ev?ev[c]:t[c]?"f":""}">${g?g[c]:t[c]||""}</i>`).join("")}</div>`; }).join("");
-      const kb=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].map((r,ri)=>`<div class="kr">ri===2?`<buttonclass="w"data-g="key"data-k="ENTER">ENTER</button>`:""{[...r].map(l=>`<button class="st[l]||"""data-g="key"data-k="{l}">${l}</button>`).join("")}${ri===2?`<button class="w" data-g="key" data-k="DEL">⌫</button>`:""}</div>`).join("");
-      m=hdr+`<div class="wrap">rows<divclass="gfb"aria-live="polite">{cur.msg}</div><div class="kb">${kb}</div></div>`;
+      const kb=["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].map((r,ri)=>`<div class="kr">${ri===2?`<button class="w" data-g="key" data-k="ENTER">ENTER</button>`:""}${[...r].map(l=>`<button class="${st[l]||""}" data-g="key" data-k="${l}">${l}</button>`).join("")}${ri===2?`<button class="w" data-g="key" data-k="DEL">⌫</button>`:""}</div>`).join("");
+      m=hdr+`<div class="wrap">${rows}<div class="gfb" aria-live="polite">${cur.msg}</div><div class="kb">${kb}</div></div>`;
     } else if (k==="merge"){
-      const col=v=>`hsl(30-Math.log2(v)*3,{40+Math.log2(v)*5}%,${62-Math.log2(v)*3}%)`;
-      m=hdr+`<div class="gtop"><span>Score ${cur.sc}</span><span>Goal: d.goal</span></div><divclass="mg"id="mg">{cur.b.flat().map(v=>`<div style="${v?`background:${col(v)}`:""}">${v||""}</div>`).join("")}</div>
+      const col=v=>`hsl(${30-Math.log2(v)*3},${40+Math.log2(v)*5}%,${62-Math.log2(v)*3}%)`;
+      m=hdr+`<div class="gtop"><span>Score ${cur.sc}</span><span>Goal: ${d.goal}</span></div><div class="mg" id="mg">${cur.b.flat().map(v=>`<div style="${v?`background:${col(v)}`:""}">${v||""}</div>`).join("")}</div>
         <div class="mpad"><span></span><button data-g="mv" data-d="2" aria-label="Up">↑</button><span></span><button data-g="mv" data-d="0" aria-label="Left">←</button><button data-g="mv" data-d="3" aria-label="Down">↓</button><button data-g="mv" data-d="1" aria-label="Right">→</button></div><p class="sub" style="text-align:center;margin-top:8px">Use arrow keys, swipe, or the buttons.</p>`;
     } else if (k==="tap"){
       m=hdr+`<div class="gtop"><span>Place ${cur.i+1} of 5</span><span>Score ${cur.score}</span></div><div class="gticket">Find: ${cur.ps[cur.i][0]}</div>
-        <svg class="wmap" id="wmap" data-g="wmap" viewBox="0 0 360 180" role="img" aria-label="World map. Tap where the place is.">${[-60,-30,0,30,60].map(y=>`<line x1="0" x2="360" y1="${90-y}" y2="${90-y}" stroke="#fff" stroke-width=".4"/>`).join("")}${[-150,-120,-90,-60,-30,0,30,60,90,120,150].map(x=>`<line y1="0" y2="180" x1="180+x"x2="{180+x}" stroke="#fff" stroke-width=".4"/>`).join("")}${LAND.map(p=>`<path d="M${p.replace(/ /g," L")} Z"/>`).join("")}</svg><div class="gfb" id="gFb" aria-live="polite">Tap the map. Closer is worth up to 100.</div>`;
+        <svg class="wmap" id="wmap" data-g="wmap" viewBox="0 0 360 180" role="img" aria-label="World map. Tap where the place is.">${[-60,-30,0,30,60].map(y=>`<line x1="0" x2="360" y1="${90-y}" y2="${90-y}" stroke="#fff" stroke-width=".4"/>`).join("")}${[-150,-120,-90,-60,-30,0,30,60,90,120,150].map(x=>`<line y1="0" y2="180" x1="${180+x}" x2="${180+x}" stroke="#fff" stroke-width=".4"/>`).join("")}${LAND.map(p=>`<path d="M${p.replace(/ /g," L")} Z"/>`).join("")}</svg><div class="gfb" id="gFb" aria-live="polite">Tap the map. Closer is worth up to 100.</div>`;
     } else {
       const p=cur.ps[cur.i];
-      m=hdr+`<div class="dpanel"><div class="gtop" style="color:#7dd3fc"><span>Prompt ${cur.i+1} of 7</span><span>Depth ${cur.score} / d.need</span></div><divclass="dbar"><istyle="width:{Math.min(100,cur.score/d.need*100)}%"></i></div><div class="gtime"><span id="gTime" style="display:block;height:100%"><i></i></span></div>
+      m=hdr+`<div class="dpanel"><div class="gtop" style="color:#7dd3fc"><span>Prompt ${cur.i+1} of 7</span><span>Depth ${cur.score} / ${d.need}</span></div><div class="dbar"><i style="width:${Math.min(100,cur.score/d.need*100)}%"></i></div><div class="gtime"><span id="gTime" style="display:block;height:100%"><i></i></span></div>
         <div class="gticket">${p.q}</div><input id="dIn" autocomplete="off" placeholder="Type an answer" aria-label="Your answer"> <button class="btn" data-g="dive">Dive</button><div class="gfb" id="gFb" aria-live="polite">Rarer answers sink you deeper.</div></div>`;
     }
   } else if (gView==="res" && lastRes){
     const r=lastRes;
-    m=`<h3>r.win?"Youwon!":"Goodtry"</h3><pclass="sub">{r.name}r.note?"·"+r.note:""</p><divclass="gbig"style="margin:14px0">+{r.earned} <span style="font-size:16px">pts</span></div>
+    m=`<h3>${r.win?"You won!":"Good try"}</h3><p class="sub">${r.name}${r.note?" · "+r.note:""}</p><div class="gbig" style="margin:14px 0">+${r.earned} <span style="font-size:16px">pts</span></div>
       <div class="gline">${r.win?`Game win: +${r.pts}`:"No game points this time, but your streak still counts."}</div>
       ${r.first?`<div class="gline">🔥 Streak: <b>${r.streak} ${r.streak===1?"day":"days"}</b></div>`:`<div class="gline">Today’s streak was already locked in.</div>`}
       ${r.news.map(n=>`<div class="gline" style="color:var(--good);font-weight:700">🏅 ${n}</div>`).join("")}<div style="margin-top:14px"><button class="btn" data-g="back">Back to games</button></div>`;
   } else {
-    m=`<h3>Pick a game</h3><p class="sub">Any game keeps your streak alive. Win to earn its points: 3 for the easiest, 9 for the hardest.</p><div class="gcat">${GAMES.map(d=>`<div class="gc"><span class="lvl">${d.lvl}</span><h4>${d.icon} d.name</h4><p>{d.desc}</p><span class="pt">★ d.ptspts</span><buttonclass="btnsm"data-g="pick"data-id="{d.id}">Play</button></div>`).join("")}</div>`;
+    m=`<h3>Pick a game</h3><p class="sub">Any game keeps your streak alive. Win to earn its points: 3 for the easiest, 9 for the hardest.</p><div class="gcat">${GAMES.map(d=>`<div class="gc"><span class="lvl">${d.lvl}</span><h4>${d.icon} ${d.name}</h4><p>${d.desc}</p><span class="pt">★ ${d.pts} pts</span><button class="btn sm" data-g="pick" data-id="${d.id}">Play</button></div>`).join("")}</div>`;
   }
   $("#gMain").innerHTML=m;
 }
@@ -2090,8 +2090,6 @@ $("#v-game").addEventListener("touchend",e=>{
   if(!e.target.closest("#mg")) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
   if (Math.max(Math.abs(dx),Math.abs(dy))<24) return; mvMove(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3));
 },{passive:true});
-
-
 
 /* ---------- Anniversaries ---------- */
 const ANNIV=[

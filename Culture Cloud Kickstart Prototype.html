@@ -603,6 +603,7 @@ details.rep-det summary{font-size:12px;font-weight:700;color:#2a62b8;cursor:poin
         </div>
         <div class="bar"><i id="kickBar" style="width:0%"></i></div>
         <div class="pct"><span>Progress to your pin</span><b id="kickPct">0%</b></div>
+        <div id="kickStartRow" style="margin-top:12px"><button class="btn" id="kickStartBtn">Get Started</button></div>
         <ul class="steps" id="steps"></ul>
         <div id="claimRow" class="hidden" style="margin-top:12px"><button class="btn" id="claimBtn">Claim your pin</button></div>
       </div>
@@ -1419,12 +1420,15 @@ function renderHome(){
   feed.forEach(f=>f.fresh=false);
   $("#feed").querySelectorAll("[data-heart]").forEach(b=>b.addEventListener("click",()=>{ const f=feed[+b.dataset.heart]; f.liked=!f.liked; renderHome(); }));
   bindCompose($("#spots"));
+  $("#kickStartRow").classList.toggle("hidden", mayaSent>=GOAL);
   renderPollCard();
 }
 $("#claimBtn").addEventListener("click", ()=>{
   pinClaimed = true; renderHome(); confetti();
   openModalShell(); show("rPin");
 });
+/* Get Started: open the recognition pop-up for the first suggested coworker (editable before sending) */
+$("#kickStartBtn").addEventListener("click", ()=>openCompose(openSpots()[0] || ""));
 
 /* ---------- Recognize modal ---------- */
 function show(id){ ["rForm","rDone","rPin"].forEach(x=>$("#"+x).classList.toggle("hidden", x!==id)); }
